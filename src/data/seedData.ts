@@ -93,98 +93,136 @@ export const USER_PRIEST_VIVIANE: UserProfile = {
   phone: '+54 11 4331-7722'
 };
 
-// Participantes Reales
-export const USER_RAMIRO: UserProfile = {
-  id: 'user_ramiro',
-  name: 'Ramiro',
+// Participantes Reales (Orden Alfabético)
+export const USER_ANA_INES: UserProfile = {
+  id: 'user_ana_ines',
+  name: 'Ana Inés',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
-  generation: 'Proseminario 2026/2027',
-  bio: 'Participante del proseminario. Profundizando en la cristología y el Acto de Consagración.',
-  email: 'ramiro@proseminario.org',
-  phone: '+54 11 6234-9988'
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_AZAHAR: UserProfile = {
+  id: 'user_azahar',
+  name: 'Azahar',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_CLAUDIA: UserProfile = {
   id: 'user_claudia',
   name: 'Claudia',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_DANIEL: UserProfile = {
   id: 'user_daniel',
   name: 'Daniel',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
-  locality: 'Córdoba, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_ELEONORA: UserProfile = {
+  id: 'user_eleonora',
+  name: 'Eleonora',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_EMILIO: UserProfile = {
   id: 'user_emilio',
   name: 'Emilio',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_ESTEBAN: UserProfile = {
+  id: 'user_esteban',
+  name: 'Esteban',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_FERNANDO: UserProfile = {
   id: 'user_fernando',
   name: 'Fernando',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
-  locality: 'Montevideo, Uruguay',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_FLAVIA: UserProfile = {
   id: 'user_flavia',
-  name: 'Flávia Fonseca',
+  name: 'Flavia',
   role: 'coordinador',
-  avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+  avatar: '',
   locality: 'Comunidad de Cristianos',
-  generation: 'Responsable de Seguimiento',
-  bio: 'Responsable de seguimiento de participantes y coordinación del Proseminario.',
+  generation: 'Proseminario 2026/2027',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.',
   email: 'flavia.fonseca@proseminario.org'
 };
 
 export const USER_GABRIELA: UserProfile = {
   id: 'user_gabriela',
-  name: 'Gabriela',
+  name: 'Gaby',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-  locality: 'Rosario, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_GUSTAVO: UserProfile = {
   id: 'user_gustavo',
   name: 'Gustavo',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80',
-  locality: 'Mendoza, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_JAZMIN: UserProfile = {
+  id: 'user_jazmin',
+  name: 'Jazmín',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_JOANA: UserProfile = {
   id: 'user_joana',
   name: 'Joana',
   role: 'coordinador',
-  avatar: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=200&q=80',
+  avatar: '',
   locality: 'Comunidad de Cristianos',
-  generation: 'Responsable de Seguimiento',
-  bio: 'Responsable de seguimiento de participantes y acompañamiento formativo.',
+  generation: 'Proseminario 2026/2027',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.',
   email: 'joana@proseminario.org'
 };
 
@@ -192,81 +230,103 @@ export const USER_KARINA: UserProfile = {
   id: 'user_karina',
   name: 'Karina',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_LARA: UserProfile = {
   id: 'user_lara',
   name: 'Lara',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_LORE: UserProfile = {
   id: 'user_lore',
   name: 'Lore',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-  locality: 'Córdoba, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_MARCIA: UserProfile = {
+  id: 'user_marcia',
+  name: 'Marcia',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
+};
+
+export const USER_MARIA_CRISTINA: UserProfile = {
+  id: 'user_maria_cristina',
+  name: 'María Cristina',
+  role: 'estudiante',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_MERLIN: UserProfile = {
   id: 'user_merlin',
   name: 'Merlin',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80',
-  locality: 'Bariloche, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_PATRICIA: UserProfile = {
   id: 'user_patricia',
-  name: 'Patrícia',
+  name: 'Patricia',
   role: 'coordinador',
-  avatar: 'https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=200&q=80',
+  avatar: '',
   locality: 'Comunidad de Cristianos',
-  generation: 'Responsable de Seguimiento',
-  bio: 'Responsable de seguimiento de participantes y coordinación del grupo.',
+  generation: 'Proseminario 2026/2027',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.',
   email: 'patricia@proseminario.org'
 };
 
-export const USER_ROBERTA: UserProfile = {
-  id: 'user_roberta',
-  name: 'Roberta',
+export const USER_RAMIRO: UserProfile = {
+  id: 'user_ramiro',
+  name: 'Ramiro',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.',
+  email: 'ramiro@proseminario.org',
+  phone: '+54 11 6234-9988'
 };
 
-export const USER_SEBASTIAN: UserProfile = {
-  id: 'user_sebastian',
-  name: 'Sebastian',
+export const USER_SUSANA: UserProfile = {
+  id: 'user_susana',
+  name: 'Susana',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-  locality: 'Santiago, Chile',
-  generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
+  generation: 'Cuarto Cuatrimestre',
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const USER_VALENTIN: UserProfile = {
   id: 'user_valentin',
-  name: 'Valentin',
+  name: 'Valentín',
   role: 'estudiante',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-  locality: 'Buenos Aires, Argentina',
+  avatar: '',
+  locality: 'Comunidad de Cristianos',
   generation: 'Proseminario 2026/2027',
-  bio: 'Participante del Proseminario de Cristianos.'
+  bio: 'Integrante del Proseminario de la Comunidad de Cristianos.'
 };
 
 export const SEED_USERS: UserProfile[] = [
@@ -277,23 +337,29 @@ export const SEED_USERS: UserProfile[] = [
   // Sacerdotes Consejeros
   USER_PRIEST_PABLO,
   USER_PRIEST_VIVIANE,
-  // Participantes Reales
-  USER_RAMIRO,
+  // Participantes Reales (23 integrantes en orden alfabético)
+  USER_ANA_INES,
+  USER_AZAHAR,
   USER_CLAUDIA,
   USER_DANIEL,
+  USER_ELEONORA,
   USER_EMILIO,
+  USER_ESTEBAN,
   USER_FERNANDO,
   USER_FLAVIA,
   USER_GABRIELA,
   USER_GUSTAVO,
+  USER_JAZMIN,
   USER_JOANA,
   USER_KARINA,
   USER_LARA,
   USER_LORE,
+  USER_MARCIA,
+  USER_MARIA_CRISTINA,
   USER_MERLIN,
   USER_PATRICIA,
-  USER_ROBERTA,
-  USER_SEBASTIAN,
+  USER_RAMIRO,
+  USER_SUSANA,
   USER_VALENTIN
 ];
 
@@ -941,7 +1007,7 @@ export const SEED_FUNDRAISER: FundraiserCampaign = {
     {
       label: 'Hospedaje y Alimentación en Granja Épicos (10 días: 11 al 20 de Enero)',
       amount: 11000000,
-      description: 'Alojamiento para los 17 estudiantes y el equipo de sacerdotes acompañantes, más cuatro comidas diarias elaboradas con ingredientes biodinámicos de la propia granja durante los 10 días de convivencia.'
+      description: 'Alojamiento para los 23 integrantes y el equipo de sacerdotes acompañantes, más cuatro comidas diarias elaboradas con ingredientes biodinámicos de la propia granja durante los 10 días de convivencia.'
     },
     {
       label: 'Fondo de Becas de Pasajes y Traslados para Estudiantes',

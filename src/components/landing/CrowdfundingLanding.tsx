@@ -57,9 +57,13 @@ export const CrowdfundingLanding: React.FC = () => {
   const percentage = Math.min(100, Math.round((fundraiser.currentAmount / fundraiser.goalAmount) * 100));
   const remainingAmount = Math.max(0, fundraiser.goalAmount - fundraiser.currentAmount);
 
-  // Sacerdotes and Students lists
-  const priests = availableUsers.filter(u => u.role === 'sacerdote');
-  const students = availableUsers.filter(u => u.role !== 'sacerdote');
+  // Sacerdotes and Students lists (sorted alphabetically)
+  const priests = availableUsers
+    .filter(u => u.role === 'sacerdote')
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const students = availableUsers
+    .filter(u => u.role !== 'sacerdote')
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 
   const handleCopy = (text: string, fieldName: string) => {
     if (navigator.clipboard) {
@@ -205,7 +209,7 @@ export const CrowdfundingLanding: React.FC = () => {
           </h2>
 
           <p className="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto font-serif leading-relaxed">
-            Un fondo comunitario y transparente para que <strong>17 estudiantes</strong> y el equipo de sacerdotes acompañantes puedan vivir 10 días de convivencia, agricultura biodinámica y oración sin que nadie quede afuera por motivos económicos.
+            Un fondo comunitario y transparente para que <strong>{students.length} integrantes</strong> y el equipo de sacerdotes acompañantes puedan vivir 10 días de convivencia, agricultura biodinámica y oración sin que nadie quede afuera por motivos económicos.
           </p>
 
           {/* Quick Date and Location Badges */}
@@ -220,7 +224,7 @@ export const CrowdfundingLanding: React.FC = () => {
             </span>
             <span className="flex items-center bg-white px-3.5 py-1.5 rounded-full border border-stone-200 shadow-2xs">
               <Users className="w-4 h-4 mr-1.5 text-emerald-700" />
-              <span>17 Integrantes + 5 Sacerdotes</span>
+              <span>{students.length} Integrantes + {priests.length} Sacerdotes</span>
             </span>
           </div>
 
@@ -522,7 +526,7 @@ export const CrowdfundingLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* QUIÉNES SOMOS: SACERDOTES Y LOS 17 ESTUDIANTES */}
+      {/* QUIÉNES SOMOS: SACERDOTES E INTEGRANTES */}
       <section id="participantes" className="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center space-x-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
@@ -539,7 +543,7 @@ export const CrowdfundingLanding: React.FC = () => {
 
         {/* Sacerdotes Section */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
             <h4 className="font-serif-sacred font-bold text-lg text-stone-900 flex items-center space-x-2">
               <ShieldCheck className="w-5 h-5 text-amber-700" />
               <span>Equipo Sacerdotal ({priests.length})</span>
@@ -549,40 +553,30 @@ export const CrowdfundingLanding: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {priests.map(priest => (
               <div
                 key={priest.id}
-                className="bg-white rounded-2xl border border-amber-200 p-4 shadow-2xs hover:shadow-xs transition-shadow text-center space-y-2"
+                className="bg-white rounded-2xl border border-amber-200 py-3.5 px-4 shadow-2xs hover:shadow-xs transition-shadow text-center space-y-1"
               >
-                <img
-                  src={priest.avatar}
-                  alt={priest.name}
-                  className="w-16 h-16 rounded-full object-cover mx-auto border-2 border-amber-300 shadow-xs"
-                />
-                <div>
-                  <h5 className="font-bold text-stone-900 text-sm font-serif">{priest.name}</h5>
-                  <span className="text-[10px] text-amber-900 font-semibold block">
-                    {priest.priestRole === 'coordinador' ? 'Sacerdote Coordinador' : 'Sacerdote Consejero'}
-                  </span>
-                </div>
-                <p className="text-[11px] text-stone-500 line-clamp-2 italic font-serif">
-                  {priest.bio}
-                </p>
+                <h5 className="font-bold text-stone-900 text-sm font-serif">{priest.name}</h5>
+                <span className="text-[11px] text-amber-900 font-semibold block">
+                  {priest.priestRole === 'coordinador' ? 'Sacerdote Coordinador' : 'Sacerdote Consejero'}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* 17 Real Students Section */}
+        {/* Real Students Section (Names Only, Alphabetical Order) */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
             <h4 className="font-serif-sacred font-bold text-lg text-stone-900 flex items-center space-x-2">
               <Sprout className="w-5 h-5 text-emerald-700" />
               <span>Integrantes del Proseminario ({students.length})</span>
             </h4>
             <span className="text-xs text-emerald-900 font-semibold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              17 Participantes Reales
+              Orden Alfabético
             </span>
           </div>
 
@@ -590,24 +584,11 @@ export const CrowdfundingLanding: React.FC = () => {
             {students.map(student => (
               <div
                 key={student.id}
-                className="bg-white rounded-2xl border border-stone-200 p-3 text-center space-y-1.5 shadow-2xs hover:border-emerald-300 transition-colors"
+                className="bg-white rounded-xl border border-stone-200 py-3 px-3.5 text-center shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/30 transition-colors flex items-center justify-center"
               >
-                <img
-                  src={student.avatar}
-                  alt={student.name}
-                  className="w-12 h-12 rounded-full object-cover mx-auto border border-stone-200"
-                />
-                <h6 className="font-bold text-stone-900 text-xs font-serif leading-tight">
+                <span className="font-bold text-stone-900 text-sm font-serif leading-tight">
                   {student.name}
-                </h6>
-                <span className="text-[10px] text-stone-400 block truncate">
-                  {student.locality}
                 </span>
-                {student.role === 'coordinador' && (
-                  <span className="inline-block text-[9px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200">
-                    Responsable
-                  </span>
-                )}
               </div>
             ))}
           </div>
