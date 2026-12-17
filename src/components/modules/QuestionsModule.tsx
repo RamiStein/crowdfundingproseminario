@@ -313,11 +313,13 @@ export const QuestionsModule: React.FC = () => {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center space-x-2">
-                        <img
-                          src={ans.author.avatar}
-                          alt={ans.author.name}
-                          className="w-8 h-8 rounded-full object-cover border border-stone-200"
-                        />
+                        {ans.author.avatar ? (
+                          <img
+                            src={ans.author.avatar}
+                            alt={ans.author.name}
+                            className="w-8 h-8 rounded-full object-cover border border-stone-200"
+                          />
+                        ) : null}
                         <div>
                           <div className="flex items-center space-x-1.5">
                             <span className="font-semibold text-stone-900 text-xs sm:text-sm">

@@ -11,7 +11,9 @@ import {
   AttendanceSession,
   FundraiserCampaign,
   ImmersionTrip,
-  ProseminarClass
+  ProseminarClass,
+  MediaEpisode,
+  MediaPlaylist
 } from '../types';
 
 export const CURRENT_LITURGICAL_INFO: LiturgicalInfo = {
@@ -1212,5 +1214,194 @@ export const SEED_CLASSES: ProseminarClass[] = [
     requiredReading: 'Cuaderno Guía de Inmersión Granja Épicos 2027',
     modality: 'hibrido',
     locationOrLink: 'Sede Central & Sala Virtual'
+  }
+];
+
+// --- CANAL DE TRANSMISIÓN: ESPÍRITU & VIDA COTIDIANA (ESTILO SPOTIFY) ---
+export const SEED_MEDIA_PLAYLISTS: MediaPlaylist[] = [
+  {
+    id: 'pl_cotidiano',
+    title: 'Lo Sagrado en lo Cotidiano',
+    subtitle: 'El trabajo, la mesa, el cansancio y los vínculos vividos con presencia espiritual',
+    coverGradient: 'from-amber-700 via-amber-900 to-stone-950',
+    categoryFilter: 'vida_cotidiana'
+  },
+  {
+    id: 'pl_ritmo',
+    title: 'Ritmo Interior: Mañana y Noche',
+    subtitle: '5 minutos de oro al despertar, pausas del mediodía y retrospectiva nocturna',
+    coverGradient: 'from-indigo-800 via-slate-900 to-stone-950',
+    categoryFilter: 'meditacion_ritmo'
+  },
+  {
+    id: 'pl_tierra',
+    title: 'Tierra, Naturaleza y Comunidad',
+    subtitle: 'Inmersión en Granja Épicos, estaciones del año y fraternidad viva',
+    coverGradient: 'from-emerald-700 via-emerald-950 to-stone-950',
+    categoryFilter: 'tierra_comunidad'
+  },
+  {
+    id: 'pl_evangelio',
+    title: 'Evangelio Vivo para Hoy',
+    subtitle: 'Lecturas breves y reflexiones cristológicas conectadas con los desafíos actuales',
+    coverGradient: 'from-rose-800 via-red-950 to-stone-950',
+    categoryFilter: 'evangelio_vivo'
+  }
+];
+
+export const SEED_MEDIA_EPISODES: MediaEpisode[] = [
+  {
+    id: 'ep_1',
+    title: 'El Impulso del Proseminario y la Inmersión en la Tierra',
+    subtitle: 'Documental breve: testimonios reales sobre comunidad, oración y vida compartida',
+    author: 'Equipo y Estudiantes del Proseminario',
+    authorRole: 'Proseminario Latinoamericano',
+    category: 'tierra_comunidad',
+    format: 'video',
+    durationSeconds: 283,
+    durationLabel: '04:43',
+    coverImage: './video-poster.jpg',
+    mediaUrl: './video-promocional.mp4?v=2027b',
+    sourceType: 'direct',
+    description: 'Un recorrido audiovisual por el corazón del Proseminario Latinoamericano: cómo el estudio antroposófico, el trabajo con la tierra biodinámica en Granja Épicos y el encuentro fraterno despiertan una espiritualidad encarnada en la vida diaria.',
+    dailyPracticePrompt: 'Hoy, antes de comenzar tu primera tarea del día, detente tres respiraciones conscientes y pregúntate: ¿Para quién y con qué espíritu pongo hoy mis manos a trabajar?',
+    transcriptOrNotes: 'En este episodio audiovisual escuchamos las voces de quienes transitan el Proseminario. Lejos de una espiritualidad que se evade del mundo, el camino de la Comunidad de Cristianos busca santificar la materia, el diálogo humano y el trabajo concreto.',
+    publishedDate: '2026-12-10',
+    playsCount: 148,
+    likesCount: 46,
+    featured: true,
+    tags: ['Video Destacado', 'Inmersión', 'Comunidad', 'Granja Épicos']
+  },
+  {
+    id: 'ep_2',
+    title: 'El Altar Invisible en la Cocina y el Trabajo Diario',
+    subtitle: 'Cómo transformar las tareas rutinarias en pequeños gestos de consagración',
+    author: 'Telma',
+    authorRole: 'Sacerdote Coordinadora',
+    category: 'vida_cotidiana',
+    format: 'audio',
+    durationSeconds: 420,
+    durationLabel: '07:00',
+    coverImage: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+    mediaUrl: '',
+    sourceType: 'ambient',
+    ambientPreset: 'campana_altar',
+    description: 'Muchas veces creemos que la conexión espiritual solo ocurre cuando estamos en silencio absoluto o dentro de una capilla. Sin embargo, preparar el pan, ordenar una mesa, responder un mensaje difícil o viajar en transporte público pueden convertirse en prolongaciones vivas del altar.',
+    dailyPracticePrompt: 'Elige una acción doméstica sencilla de hoy (preparar una infusión, lavar un plato o abrir una ventana) y realízala con atención plena, sin prisa, agradeciendo silenciosamente la sustancia que tienes entre las manos.',
+    transcriptOrNotes: `«Lo que recibimos en la quietud del domingo pide transformarse en calor humano el lunes por la mañana.»\n\n1. La respiración entre una tarea y otra: no pasar mecánicamente de una obligación a la siguiente.\n2. El cuidado de los objetos cotidianos como escuela de reverencia.\n3. Escuchar al otro sin preparar nuestra respuesta mientras habla: el primer sacramento del encuentro humano.`,
+    publishedDate: '2026-12-12',
+    playsCount: 94,
+    likesCount: 38,
+    featured: true,
+    tags: ['Vida Cotidiana', 'Trabajo', 'Presencia', 'Reverencia']
+  },
+  {
+    id: 'ep_3',
+    title: 'Cinco Minutos de Oro Antes de Mirar el Teléfono',
+    subtitle: 'Guía sonora y contemplativa para abrir la mañana desde el Yo despierto',
+    author: 'Luis',
+    authorRole: 'Sacerdote Coordinador',
+    category: 'meditacion_ritmo',
+    format: 'audio',
+    durationSeconds: 300,
+    durationLabel: '05:00',
+    coverImage: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80',
+    mediaUrl: '',
+    sourceType: 'ambient',
+    ambientPreset: 'amanecer',
+    description: 'Los primeros minutos tras despertar determinan el tono anímico de toda la jornada. Si lo primero que ingresa en nuestra conciencia es el ruido de las notificaciones, quedamos en posición reactiva. Esta cápsula sonora acompaña cinco minutos de quietud luminosa para encender el eje interior.',
+    dailyPracticePrompt: 'Mañana al despertar, deja el celular fuera del alcance durante los primeros 5 minutos. Siéntate al borde de la cama o frente a una ventana, siente la planta de los pies en el suelo y pronuncia interiormente: «En Él estaba la Vida, y la Vida era la Luz de los hombres».',
+    transcriptOrNotes: `Guía para acompañar el paisaje sonoro:\n• Minuto 1: Aquietar la respiración y percibir la luz del nuevo día.\n• Minutos 2 y 3: Sostener una imagen o frase sagrada sin forzar el intelecto, dejando que resuene en el pecho.\n• Minutos 4 y 5: Visualizar con serenidad a las personas con quienes nos encontraremos hoy y enviarles buena voluntad.`,
+    publishedDate: '2026-12-14',
+    playsCount: 132,
+    likesCount: 51,
+    tags: ['Mañana', 'Meditación', 'Higiene Digital', 'Ritmo Diario']
+  },
+  {
+    id: 'ep_4',
+    title: 'La Retrospectiva Nocturna (Rückschau) sin Autoacusación',
+    subtitle: 'Aprender a mirar el día hacia atrás con mirada pacífica y sanadora',
+    author: 'Pablo',
+    authorRole: 'Sacerdote Consejero',
+    category: 'meditacion_ritmo',
+    format: 'audio',
+    durationSeconds: 360,
+    durationLabel: '06:00',
+    coverImage: 'https://images.unsplash.com/photo-1507400492013-162706c8c05e?auto=format&fit=crop&w=600&q=80',
+    mediaUrl: '',
+    sourceType: 'ambient',
+    ambientPreset: 'retrospectiva',
+    description: 'Rudolf Steiner propuso revisar cada noche los acontecimientos del día en orden inverso —desde la noche hacia la mañana— como un observador ecuánime. ¿Cómo practicarlo después de un día agotador sin caer en la culpa ni en el reproche?',
+    dailyPracticePrompt: 'Esta noche, antes de dormir, recorre solamente las últimas tres horas de tu día hacia atrás como si vieras una película en silencio, sin juzgarte, entregando cada escena al descanso nocturno.',
+    transcriptOrNotes: `Claves de la retrospectiva sana:\n• No somos el juez implacable, sino el testigo amoroso que aprende.\n• Al recorrer el tiempo al revés (de la cena a la tarde, del mediodía a la mañana), liberamos la memoria del automatismo habitual y fortalecemos la libertad del espíritu.\n• Entregar las preguntas no resueltas al sueño: nuestros ángeles trabajan durante la noche sobre lo que confiamos con sinceridad.`,
+    publishedDate: '2026-12-15',
+    playsCount: 87,
+    likesCount: 33,
+    tags: ['Noche', 'Retrospectiva', 'Steiner', 'Descanso']
+  },
+  {
+    id: 'ep_5',
+    title: 'Atravesar el Cansancio y la Ansiedad Urbana con Calma Interior',
+    subtitle: 'El «minuto de oro» al mediodía en medio de las responsabilidades laicas',
+    author: 'Viviane',
+    authorRole: 'Sacerdote Consejera',
+    category: 'vida_cotidiana',
+    format: 'audio',
+    durationSeconds: 390,
+    durationLabel: '06:30',
+    coverImage: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80',
+    mediaUrl: '',
+    sourceType: 'ambient',
+    ambientPreset: 'tierra_viva',
+    description: 'Quienes estudiamos, criamos hijos o sostenemos jornadas laborales intensas conocemos el desgaste de mitad de tarde. Este episodio ofrece recursos concretos de respiración rítmica y anclaje espiritual para recuperar la paz en sesenta segundos.',
+    dailyPracticePrompt: 'Pon una alarma silenciosa a las 13:00 hs con la leyenda «Minuto de Oro». Cuando suene, suelta los hombros, exhala lento y recuerda que no sostienes el mundo solo.',
+    transcriptOrNotes: `«La prisa no es señal de eficacia, sino de haber perdido por un instante nuestro centro.»\n\nCuando sentimos ansiedad, el alma se adelanta hacia un futuro imaginario. Volver al cuerpo —sentir el peso, el aire fresco, el latido— nos devuelve al único lugar donde lo divino puede encontrarnos: aquí y ahora.`,
+    publishedDate: '2026-12-15',
+    playsCount: 79,
+    likesCount: 29,
+    tags: ['Pausa', 'Trabajo', 'Calma', 'Aquí y Ahora']
+  },
+  {
+    id: 'ep_6',
+    title: 'El Agua Viva en las Conversaciones Difíciles (Juan 4)',
+    subtitle: 'Qué nos enseña el encuentro en el pozo de Sicar sobre escuchar sin prejuicios',
+    author: 'Nicolás',
+    authorRole: 'Sacerdote Coordinador',
+    category: 'evangelio_vivo',
+    format: 'audio',
+    durationSeconds: 480,
+    durationLabel: '08:00',
+    coverImage: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80',
+    mediaUrl: '',
+    sourceType: 'ambient',
+    ambientPreset: 'campana_altar',
+    description: 'El diálogo de Cristo con la mujer samaritana junto al pozo al mediodía es una escuela viva para nuestros vínculos familiares y laborales. Cómo abrir un espacio donde el otro se sienta visto en su verdad más profunda.',
+    dailyPracticePrompt: 'En una conversación importante de esta semana, haz una pregunta genuina y escucha hasta el final sin interrumpir ni dar consejos inmediatos.',
+    transcriptOrNotes: `Pasaje de referencia: Evangelio según San Juan 4, 5-26.\n\n• El pozo al mediodía: la hora de mayor calor y sequedad exterior, donde brota la sed verdadera.\n• Superar las etiquetas que dividen: mirar el Yo eterno detrás de la biografía del otro.\n• La palabra que no humilla, sino que despierta dignidad.`,
+    publishedDate: '2026-12-16',
+    playsCount: 68,
+    likesCount: 27,
+    tags: ['Evangelio de Juan', 'Vínculos', 'Escucha', 'Diálogo']
+  },
+  {
+    id: 'ep_7',
+    title: 'Convivencia, Huerta y Sacramento: Semillas hacia Granja Épicos',
+    subtitle: 'Video crónicas sobre cómo la tierra nos educa en paciencia y comunidad',
+    author: 'Círculo de Estudiantes del Proseminario',
+    authorRole: 'Integrantes 2026/2027',
+    category: 'tierra_comunidad',
+    format: 'video',
+    durationSeconds: 283,
+    durationLabel: '04:43',
+    coverImage: './flyer-proseminario-post.jpg',
+    mediaUrl: './video-inmersion.mp4',
+    sourceType: 'direct',
+    description: 'Preparando la inmersión de enero: reflexiones visuales sobre la relación entre sembrar la tierra, compartir el pan cotidiano y sostener un camino formativo entre hermanos de distintas ciudades.',
+    dailyPracticePrompt: 'Observa hoy de cerca una planta, un árbol de tu cuadra o el alimento de tu plato, reconociendo la cadena silenciosa de sol, agua, tierra y manos humanas que lo hicieron posible.',
+    transcriptOrNotes: 'La naturaleza nunca obra a los saltos: germina en lo oculto, crece con ritmo y madura a su tiempo. Así también madura la vocación y la vida espiritual cuando es sostenida en comunidad.',
+    publishedDate: '2026-12-16',
+    playsCount: 105,
+    likesCount: 41,
+    tags: ['Video', 'Naturaleza', 'Biodinámica', 'Fraternidad']
   }
 ];

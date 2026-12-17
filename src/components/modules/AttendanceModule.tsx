@@ -294,11 +294,13 @@ export const AttendanceModule: React.FC = () => {
                   >
                     {/* User Identity */}
                     <div className="flex items-center space-x-3.5">
-                      <img
-                        src={user.avatar}
-                        alt={user.name}
-                        className="w-10 h-10 rounded-full object-cover border border-stone-200 shrink-0"
-                      />
+                      {user.avatar ? (
+                        <img
+                          src={user.avatar}
+                          alt={user.name}
+                          className="w-10 h-10 rounded-full object-cover border border-stone-200 shrink-0"
+                        />
+                      ) : null}
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="font-semibold text-stone-900 text-sm">
@@ -529,11 +531,13 @@ export const AttendanceModule: React.FC = () => {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
-                          <img
-                            src={student.avatar}
-                            alt={student.name}
-                            className="w-11 h-11 rounded-full object-cover border border-stone-200"
-                          />
+                          {student.avatar ? (
+                            <img
+                              src={student.avatar}
+                              alt={student.name}
+                              className="w-11 h-11 rounded-full object-cover border border-stone-200"
+                            />
+                          ) : null}
                           <div>
                             <h4 className="font-semibold text-stone-900 text-sm">
                               {student.name}

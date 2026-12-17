@@ -14,7 +14,9 @@ import {
   Play, 
   HelpCircle,
   Users,
-  UserPlus
+  UserPlus,
+  Headphones,
+  Radio
 } from 'lucide-react';
 
 export const OverviewModule: React.FC = () => {
@@ -26,8 +28,9 @@ export const OverviewModule: React.FC = () => {
     fundraiser,
     immersionTrip,
     availableUsers,
-    attendanceSessions,
     classes,
+    mediaEpisodes,
+    playEpisode,
     setIsAuthModalOpen,
     joinMeeting 
   } = useApp();
@@ -70,11 +73,19 @@ export const OverviewModule: React.FC = () => {
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
+              onClick={() => setActiveTab('canal_espiritual')}
+              className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-xl text-xs sm:text-sm font-bold shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
+            >
+              <Headphones className="w-4 h-4" />
+              <span>Canal Sintonía (Video & Audio)</span>
+            </button>
+
+            <button
               onClick={() => setActiveTab('inmersion')}
-              className="px-4 py-2.5 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md transition-all flex items-center space-x-2"
+              className="px-4 py-2.5 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md transition-all flex items-center space-x-2 cursor-pointer"
             >
               <MapPin className="w-4 h-4 text-emerald-200" />
-              <span>Ver Viaje a Granja Épicos (Enero 1-11)</span>
+              <span>Viaje a Granja Épicos (Ene 11-20)</span>
             </button>
 
             <button
@@ -107,6 +118,45 @@ export const OverviewModule: React.FC = () => {
             >
               <UserPlus className="w-4 h-4 text-emerald-200" />
               <span>Inscribirme / Ingresar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* NEW SPOTLIGHT: Canal Sintonía (Spotify-style Video & Audio Channel) */}
+      <div className="rounded-3xl overflow-hidden bg-gradient-to-r from-[#171310] via-[#1f1813] to-[#121c15] text-white p-6 sm:p-8 shadow-xl border border-stone-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+              <Radio className="w-3.5 h-3.5 animate-pulse" />
+              <span>Nuevo • Canal de Transmisión de Video & Audio</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-serif-sacred text-white leading-tight">
+              Canal Sintonía: Conexión Espiritual y Vida Cotidiana
+            </h3>
+            <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
+              Un espacio al estilo Spotify con videos, meditaciones guiadas y conversaciones breves para llevar la presencia espiritual al trabajo, la familia, el descanso y los vínculos diarios.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {mediaEpisodes[0] && (
+              <button
+                type="button"
+                onClick={() => playEpisode(mediaEpisodes[0], true)}
+                className="px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-lg transition-all cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-stone-950" />
+                <span>Reproducir Ahora</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setActiveTab('canal_espiritual')}
+              className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-colors cursor-pointer"
+            >
+              <Headphones className="w-4 h-4 text-amber-300" />
+              <span>Explorar los {mediaEpisodes.length} episodios</span>
             </button>
           </div>
         </div>

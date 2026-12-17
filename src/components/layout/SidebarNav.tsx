@@ -10,7 +10,9 @@ import {
   Newspaper,
   Sparkles,
   Calendar,
-  CalendarDays
+  CalendarDays,
+  Headphones,
+  ArrowLeft
 } from 'lucide-react';
 
 interface SidebarNavProps {
@@ -21,11 +23,12 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
   const { 
     activeTab, 
     setActiveTab, 
+    setViewMode,
     fundraiser, 
     availableUsers,
-    attendanceSessions,
     articles,
-    classes
+    classes,
+    mediaEpisodes
   } = useApp();
 
   const percentage = Math.round((fundraiser.currentAmount / fundraiser.goalAmount) * 100);
@@ -43,10 +46,17 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
       icon: Home 
     },
     { 
+      id: 'canal_espiritual', 
+      label: 'Canal Sintonía (Video/Audio)', 
+      icon: Headphones, 
+      badge: `${mediaEpisodes.length}`,
+      badgeColor: 'bg-emerald-950 text-emerald-300 border-emerald-700 font-bold'
+    },
+    { 
       id: 'inmersion', 
       label: 'Viaje Granja Épicos', 
       icon: MapPin, 
-      badge: 'Ene 1-11',
+      badge: 'Ene 11-20',
       badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold'
     },
     { 
@@ -140,6 +150,22 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
           );
         })}
       </nav>
+
+      {/* Back to Public Crowdfunding Campaign Button */}
+      <button
+        type="button"
+        onClick={() => {
+          setViewMode('landing');
+          if (onItemClick) onItemClick();
+        }}
+        className="w-full py-2.5 px-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/90 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
+      >
+        <span className="flex items-center space-x-2">
+          <ArrowLeft className="w-3.5 h-3.5 text-amber-800" />
+          <span>Volver a Campaña Pública</span>
+        </span>
+        <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+      </button>
 
       {/* Immersion Trip Mini-Teaser */}
       <div 

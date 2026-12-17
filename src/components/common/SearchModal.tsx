@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Modal } from './Modal';
 import { useApp } from '../../context/AppContext';
-import { Search, BookOpen, MessageSquare, Newspaper, Bell, Users, ArrowRight } from 'lucide-react';
+import { Search, BookOpen, MessageSquare, Newspaper, Bell, Users, ArrowRight, Headphones } from 'lucide-react';
 
 export const SearchModal: React.FC = () => {
   const { 
@@ -13,7 +13,9 @@ export const SearchModal: React.FC = () => {
     books, 
     summaries, 
     meetings, 
-    setActiveTab 
+    mediaEpisodes,
+    playEpisode,
+    openPortalTab 
   } = useApp();
 
   const [query, setQuery] = useState('');
@@ -46,7 +48,15 @@ export const SearchModal: React.FC = () => {
       m.title.toLowerCase().includes(q) || m.description.toLowerCase().includes(q)
     );
 
-    const totalCount = matchedArticles.length + matchedQuestions.length + matchedBooks.length + matchedSummaries.length + matchedPosts.length + matchedMeetings.length;
+    const matchedEpisodes = mediaEpisodes.filter(ep =>
+      ep.title.toLowerCase().includes(q) ||
+      ep.subtitle.toLowerCase().includes(q) ||
+      ep.description.toLowerCase().includes(q) ||
+      ep.author.toLowerCase().includes(q) ||
+      ep.tags.some(t => t.toLowerCase().includes(q))
+    );
+
+    const totalCount = matchedArticles.length + matchedQuestions.length + matchedBooks.length + matchedSummaries.length + matchedPosts.length + matchedMeetings.length + matchedEpisodes.length;
 
     return {
       totalCount,
@@ -55,12 +65,13 @@ export const SearchModal: React.FC = () => {
       books: matchedBooks,
       summaries: matchedSummaries,
       posts: matchedPosts,
-      meetings: matchedMeetings
+      meetings: matchedMeetings,
+      episodes: matchedEpisodes
     };
-  }, [query, articles, questions, books, summaries, bulletinPosts, meetings]);
+  }, [query, articles, questions, books, summaries, bulletinPosts, meetings, mediaEpisodes]);
 
   const handleNavigate = (tab: any) => {
-    setActiveTab(tab);
+    openPortalTab(tab);
     setIsSearchModalOpen(false);
     setQuery('');
   };
@@ -113,6 +124,35 @@ export const SearchModal: React.FC = () => {
             <div className="text-xs text-stone-500 pb-1 border-b border-stone-100">
               {results.totalCount === 0 ? 'No se encontraron resultados para tu búsqueda.' : `Se encontraron ${results.totalCount} resultados.`}
             </div>
+
+            {/* Streaming Channel Episodes matches */}
+            {results.episodes.length > 0 && (
+              <div>
+                <div className="flex items-center text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2">
+                  <Headphones className="w-3.5 h-3.5 mr-1.5 text-emerald-700" /> Canal Sintonía: Video & Audio ({results.episodes.length})
+                </div>
+                <div className="space-y-1.5">
+                  {results.episodes.map(ep => (
+                    <div
+                      key={ep.id}
+                      onClick={() => {
+                        playEpisode(ep, true);
+                        handleNavigate('canal_espiritual');
+                      }}
+                      className="p-3 bg-stone-50 hover:bg-emerald-50/60 rounded-xl cursor-pointer border border-stone-200 hover:border-emerald-300 transition-all flex items-center justify-between"
+                    >
+                      <div>
+                        <h4 className="text-sm font-semibold text-stone-900">{ep.title}</h4>
+                        <p className="text-xs text-stone-500">
+                          {ep.format.toUpperCase()} • {ep.author} • {ep.durationLabel}
+                        </p>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-stone-400 shrink-0 ml-2" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Questions matches */}
             {results.questions.length > 0 && (

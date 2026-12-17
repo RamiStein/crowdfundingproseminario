@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Search, Flame, ChevronDown, Menu, X, ShieldCheck, Sparkles, BookOpen, UserPlus } from 'lucide-react';
+import { Search, Flame, ChevronDown, Menu, X, ShieldCheck, Sparkles, BookOpen, UserPlus, Headphones, HeartHandshake } from 'lucide-react';
 import { AuthModal } from '../common/AuthModal';
 
 interface HeaderProps {
@@ -14,7 +14,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileNav, isMobileNavOp
     isPriest,
     liturgicalInfo, 
     setIsSearchModalOpen, 
+    activeTab,
     setActiveTab,
+    setViewMode,
     isAuthModalOpen,
     setIsAuthModalOpen 
   } = useApp();
@@ -45,22 +47,33 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileNav, isMobileNavOp
               </div>
             </div>
 
-            {/* Right: Actions, Liturgical badge, Search, Inscription & Profile */}
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              {/* Liturgical season micro-pill */}
-              <div 
-                className="hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-full border text-xs font-medium cursor-pointer transition-colors"
-                style={{ 
-                  backgroundColor: `${liturgicalInfo.colorHex}15`, 
-                  borderColor: `${liturgicalInfo.colorHex}40`,
-                  color: liturgicalInfo.colorHex 
-                }}
-                onClick={() => setActiveTab('inmersion')}
-                title="Ver viaje de inmersión y ritmo sagrado"
+            {/* Right: Actions, Channel shortcut, Campaign link, Search, Inscription & Profile */}
+            <div className="flex items-center space-x-2 sm:space-x-2.5">
+              {/* Quick Shortcut to Spotify-style Channel */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('canal_espiritual')}
+                className={`hidden lg:flex items-center space-x-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === 'canal_espiritual'
+                    ? 'bg-stone-900 text-emerald-300 border-emerald-500/50 shadow-xs'
+                    : 'bg-stone-900/90 hover:bg-stone-900 text-stone-100 border-stone-700'
+                }`}
+                title="Abrir Canal Sintonía (Video y Audio)"
               >
-                <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: liturgicalInfo.colorHex }} />
-                <span>{liturgicalInfo.name.split('(')[0]}</span>
-              </div>
+                <Headphones className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Canal Sintonía</span>
+              </button>
+
+              {/* Return to Public Campaign */}
+              <button
+                type="button"
+                onClick={() => setViewMode('landing')}
+                className="hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 border border-amber-300/70 text-xs font-semibold transition-colors cursor-pointer"
+                title="Ver página pública de Crowdfunding"
+              >
+                <HeartHandshake className="w-3.5 h-3.5 text-amber-800" />
+                <span>Campaña Solidaria</span>
+              </button>
 
               {/* Omni Search Button */}
               <button
@@ -93,13 +106,25 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileNav, isMobileNavOp
                 }`}
                 title="Cambiar usuario o acceder como gestor"
               >
-                <img
-                  src={activeUser.avatar}
-                  alt={activeUser.name}
-                  className={`w-8 h-8 rounded-full object-cover border ${
-                    isPriest ? 'border-amber-400 ring-2 ring-amber-300/60' : 'border-stone-200'
-                  }`}
-                />
+                {activeUser.avatar ? (
+                  <img
+                    src={activeUser.avatar}
+                    alt={activeUser.name}
+                    className={`w-8 h-8 rounded-full object-cover border ${
+                      isPriest ? 'border-amber-400 ring-2 ring-amber-300/60' : 'border-stone-200'
+                    }`}
+                  />
+                ) : (
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-serif ${
+                      isPriest
+                        ? 'bg-amber-800 text-amber-100 ring-2 ring-amber-300/60'
+                        : 'bg-stone-800 text-stone-100'
+                    }`}
+                  >
+                    {activeUser.name.charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <div className="hidden sm:block">
                   <div className="flex items-center space-x-1">
                     <span className="text-xs font-semibold text-stone-800 leading-tight">

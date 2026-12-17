@@ -12,13 +12,18 @@ import {
   AttendanceStatus,
   FundraiserCampaign,
   ImmersionTrip,
-  ProseminarClass
+  ProseminarClass,
+  MediaEpisode,
+  MediaPlaylist
 } from '../types';
 import { StorageService } from '../services/storage';
-import { CURRENT_LITURGICAL_INFO, SEED_USERS } from '../data/seedData';
+import { CURRENT_LITURGICAL_INFO, SEED_MEDIA_PLAYLISTS } from '../data/seedData';
+
+export type ViewMode = 'landing' | 'portal';
 
 export type ActiveTab = 
   | 'inicio' 
+  | 'canal_espiritual'
   | 'inmersion' 
   | 'recaudacion' 
   | 'calendario_clases'
@@ -28,6 +33,9 @@ export type ActiveTab =
   | 'noticias';
 
 interface AppContextType {
+  viewMode: ViewMode;
+  setViewMode: (mode: ViewMode) => void;
+  openPortalTab: (tab: ActiveTab) => void;
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   activeUser: UserProfile;
@@ -86,6 +94,22 @@ interface AppContextType {
   addMeeting: (meeting: Omit<MeetingRoom, 'id' | 'host' | 'participantsCount' | 'isLiveNow'>) => void;
   joinMeeting: (id: string) => void;
 
+  // Streaming Channel (Spotify-style Video & Audio)
+  mediaEpisodes: MediaEpisode[];
+  mediaPlaylists: MediaPlaylist[];
+  favoriteEpisodeIds: string[];
+  currentEpisode: MediaEpisode | null;
+  isPlayingMedia: boolean;
+  isVideoStageExpanded: boolean;
+  setIsVideoStageExpanded: (expanded: boolean) => void;
+  playEpisode: (episode: MediaEpisode, expandVideo?: boolean) => void;
+  togglePlayPauseMedia: () => void;
+  playNextEpisode: () => void;
+  playPreviousEpisode: () => void;
+  closeMediaPlayer: () => void;
+  toggleFavoriteEpisode: (episodeId: string) => void;
+  addMediaEpisode: (episode: Omit<MediaEpisode, 'id' | 'publishedDate' | 'playsCount' | 'likesCount'>) => void;
+
   // Search & Global state
   globalSearchQuery: string;
   setGlobalSearchQuery: (query: string) => void;
@@ -105,7 +129,19 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('inicio');
+  const [viewMode, setViewModeState] = useState<ViewMode>(() => {
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash;
+      if (hash === '#portal' || hash === '#canal') return 'portal';
+    }
+    return 'landing';
+  });
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#canal') {
+      return 'canal_espiritual';
+    }
+    return 'inicio';
+  });
   const [activeUser, setActiveUserState] = useState<UserProfile>(StorageService.getActiveUser());
   const [availableUsers, setAvailableUsers] = useState<UserProfile[]>(StorageService.getUsers());
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -126,10 +162,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [immersionTrip, setImmersionTrip] = useState<ImmersionTrip>(StorageService.getTrip());
   const [classes, setClasses] = useState<ProseminarClass[]>([]);
 
+  // Streaming Channel States
+  const [mediaEpisodes, setMediaEpisodes] = useState<MediaEpisode[]>(StorageService.getMediaEpisodes());
+  const [mediaPlaylists] = useState<MediaPlaylist[]>(SEED_MEDIA_PLAYLISTS);
+  const [favoriteEpisodeIds, setFavoriteEpisodeIds] = useState<string[]>(StorageService.getFavoriteEpisodeIds());
+  const [currentEpisode, setCurrentEpisode] = useState<MediaEpisode | null>(null);
+  const [isPlayingMedia, setIsPlayingMedia] = useState(false);
+  const [isVideoStageExpanded, setIsVideoStageExpanded] = useState(true);
+
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [activeMeetingForCall, setActiveMeetingForCall] = useState<MeetingRoom | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const setViewMode = (mode: ViewMode) => {
+    setViewModeState(mode);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const openPortalTab = (tab: ActiveTab) => {
+    setActiveTab(tab);
+    setViewModeState('portal');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   // Initialize data from storage
   useEffect(() => {
@@ -144,6 +203,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setFundraiser(StorageService.getFundraiser());
     setImmersionTrip(StorageService.getTrip());
     setClasses(StorageService.getClasses());
+    setMediaEpisodes(StorageService.getMediaEpisodes());
+    setFavoriteEpisodeIds(StorageService.getFavoriteEpisodeIds());
   }, []);
 
   const showToast = (msg: string) => {
@@ -360,6 +421,86 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  // Streaming Channel Actions
+  const playEpisode = (episode: MediaEpisode, expandVideo = true) => {
+    if (currentEpisode?.id === episode.id) {
+      setIsPlayingMedia(prev => !prev);
+      return;
+    }
+    const updated = StorageService.incrementEpisodePlay(episode.id);
+    setMediaEpisodes(updated);
+    const refreshed = updated.find(e => e.id === episode.id) || episode;
+    setCurrentEpisode(refreshed);
+    setIsPlayingMedia(true);
+    if (episode.format === 'video' && expandVideo) {
+      setIsVideoStageExpanded(true);
+    }
+  };
+
+  const togglePlayPauseMedia = () => {
+    if (!currentEpisode && mediaEpisodes.length > 0) {
+      playEpisode(mediaEpisodes[0]);
+      return;
+    }
+    setIsPlayingMedia(prev => !prev);
+  };
+
+  const playNextEpisode = () => {
+    if (mediaEpisodes.length === 0) return;
+    if (!currentEpisode) {
+      playEpisode(mediaEpisodes[0]);
+      return;
+    }
+    const idx = mediaEpisodes.findIndex(e => e.id === currentEpisode.id);
+    const next = mediaEpisodes[(idx + 1) % mediaEpisodes.length];
+    playEpisode(next, false);
+  };
+
+  const playPreviousEpisode = () => {
+    if (mediaEpisodes.length === 0) return;
+    if (!currentEpisode) {
+      playEpisode(mediaEpisodes[0]);
+      return;
+    }
+    const idx = mediaEpisodes.findIndex(e => e.id === currentEpisode.id);
+    const prev = mediaEpisodes[(idx - 1 + mediaEpisodes.length) % mediaEpisodes.length];
+    playEpisode(prev, false);
+  };
+
+  const closeMediaPlayer = () => {
+    setIsPlayingMedia(false);
+    setCurrentEpisode(null);
+  };
+
+  const toggleFavoriteEpisode = (episodeId: string) => {
+    const res = StorageService.toggleFavoriteEpisode(episodeId);
+    setFavoriteEpisodeIds(res.favorites);
+    setMediaEpisodes(res.episodes);
+    if (currentEpisode?.id === episodeId) {
+      const updatedCurrent = res.episodes.find(e => e.id === episodeId);
+      if (updatedCurrent) setCurrentEpisode(updatedCurrent);
+    }
+    const added = res.favorites.includes(episodeId);
+    showToast(added ? 'Guardado en Tu Biblioteca Espiritual' : 'Quitado de favoritos');
+  };
+
+  const addMediaEpisode = (
+    data: Omit<MediaEpisode, 'id' | 'publishedDate' | 'playsCount' | 'likesCount'>
+  ) => {
+    const newEp: MediaEpisode = {
+      ...data,
+      id: `ep_${Date.now()}`,
+      publishedDate: new Date().toISOString().split('T')[0],
+      playsCount: 1,
+      likesCount: 1
+    };
+    const updated = StorageService.addMediaEpisode(newEp);
+    setMediaEpisodes(updated);
+    setCurrentEpisode(newEp);
+    setIsPlayingMedia(true);
+    showToast(`Episodio «${newEp.title}» publicado en el canal`);
+  };
+
   const resetData = () => {
     StorageService.resetAll();
     window.location.reload();
@@ -368,6 +509,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <AppContext.Provider
       value={{
+        viewMode,
+        setViewMode,
+        openPortalTab,
         activeTab,
         setActiveTab,
         activeUser,
@@ -405,6 +549,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         meetings,
         addMeeting,
         joinMeeting,
+        mediaEpisodes,
+        mediaPlaylists,
+        favoriteEpisodeIds,
+        currentEpisode,
+        isPlayingMedia,
+        isVideoStageExpanded,
+        setIsVideoStageExpanded,
+        playEpisode,
+        togglePlayPauseMedia,
+        playNextEpisode,
+        playPreviousEpisode,
+        closeMediaPlayer,
+        toggleFavoriteEpisode,
+        addMediaEpisode,
         globalSearchQuery,
         setGlobalSearchQuery,
         isSearchModalOpen,

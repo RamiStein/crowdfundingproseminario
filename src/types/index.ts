@@ -244,3 +244,46 @@ export interface ProseminarClass {
   recordingUrl?: string; // Para clases pasadas
   summaryNote?: string; // Síntesis o apuntes
 }
+
+// 5. Canal de Transmisión de Video & Audio (Estilo Spotify)
+export type MediaCategory =
+  | 'vida_cotidiana'
+  | 'meditacion_ritmo'
+  | 'evangelio_vivo'
+  | 'tierra_comunidad'
+  | 'conversaciones';
+
+export type MediaFormat = 'audio' | 'video';
+
+export interface MediaEpisode {
+  id: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  authorRole: string;
+  category: MediaCategory;
+  format: MediaFormat;
+  durationSeconds: number;
+  durationLabel: string; // e.g. "12:40"
+  coverImage: string;
+  mediaUrl: string; // Direct MP3/MP4, YouTube, or Google Drive preview/file URL
+  sourceType?: 'direct' | 'youtube' | 'drive' | 'ambient';
+  ambientPreset?: 'amanecer' | 'campana_altar' | 'tierra_viva' | 'retrospectiva';
+  description: string;
+  dailyPracticePrompt?: string; // Práctica concreta para llevar a la vida cotidiana
+  transcriptOrNotes?: string;
+  publishedDate: string;
+  playsCount: number;
+  likesCount: number;
+  featured?: boolean;
+  tags: string[];
+}
+
+export interface MediaPlaylist {
+  id: string;
+  title: string;
+  subtitle: string;
+  coverGradient: string;
+  categoryFilter?: MediaCategory;
+  episodeIds?: string[];
+}

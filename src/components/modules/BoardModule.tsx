@@ -183,11 +183,13 @@ export const BoardModule: React.FC = () => {
               {/* Author & Contact Info */}
               <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
-                  <img
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    className="w-8 h-8 rounded-full object-cover border border-stone-200"
-                  />
+                  {post.author.avatar ? (
+                    <img
+                      src={post.author.avatar}
+                      alt={post.author.name}
+                      className="w-8 h-8 rounded-full object-cover border border-stone-200"
+                    />
+                  ) : null}
                   <div>
                     <span className="text-xs font-semibold text-stone-800 block">
                       {post.author.name}

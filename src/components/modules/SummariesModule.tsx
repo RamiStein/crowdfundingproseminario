@@ -206,11 +206,13 @@ export const SummariesModule: React.FC = () => {
             {/* Author info & Actions */}
             <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <img
-                  src={summary.author.avatar}
-                  alt={summary.author.name}
-                  className="w-7 h-7 rounded-full object-cover border border-stone-200"
-                />
+                {summary.author.avatar ? (
+                  <img
+                    src={summary.author.avatar}
+                    alt={summary.author.name}
+                    className="w-7 h-7 rounded-full object-cover border border-stone-200"
+                  />
+                ) : null}
                 <span className="text-xs font-semibold text-stone-800">
                   {summary.author.name}
                 </span>

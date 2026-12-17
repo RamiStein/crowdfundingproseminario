@@ -265,11 +265,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   >
                     <div className="flex items-center space-x-3">
                       <div className="relative">
-                        <img
-                          src={u.avatar}
-                          alt={u.name}
-                          className="w-10 h-10 rounded-full object-cover border border-stone-200"
-                        />
+                        {u.avatar ? (
+                          <img
+                            src={u.avatar}
+                            alt={u.name}
+                            className="w-10 h-10 rounded-full object-cover border border-stone-200"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-stone-200 text-stone-800 font-serif font-bold text-sm flex items-center justify-center border border-stone-300">
+                            {u.name.charAt(0).toUpperCase()}
+                          </div>
+                        )}
                         {isSelected && (
                           <span className="absolute -top-1 -right-1 bg-amber-700 text-white rounded-full p-0.5">
                             <Check className="w-3 h-3" />

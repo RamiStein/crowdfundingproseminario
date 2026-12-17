@@ -28,14 +28,27 @@ import {
   Share2,
   BookOpen,
   Globe,
-  MessageCircle
+  MessageCircle,
+  Headphones,
+  Radio,
+  LayoutDashboard,
+  Video
 } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import { MULTILINGUAL_DATA, SupportedLanguage } from '../../data/multilingualBroadcast';
 import { ShareCampaignModal } from './ShareCampaignModal';
 
 export const CrowdfundingLanding: React.FC = () => {
-  const { fundraiser, addDonation, immersionTrip, availableUsers, showToast } = useApp();
+  const {
+    fundraiser,
+    addDonation,
+    immersionTrip,
+    availableUsers,
+    mediaEpisodes,
+    playEpisode,
+    openPortalTab,
+    showToast
+  } = useApp();
 
   // Modals state
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -165,15 +178,28 @@ export const CrowdfundingLanding: React.FC = () => {
           </div>
 
           {/* Nav Links & Action */}
-          <nav className="hidden md:flex items-center space-x-6 text-xs font-semibold text-stone-600">
+          <nav className="hidden lg:flex items-center space-x-5 text-xs font-semibold text-stone-600">
             <a href="#video" className="hover:text-amber-800 transition-colors">¿Para qué es?</a>
+            <a href="#canal-sintonia" className="hover:text-emerald-800 text-emerald-900 font-bold flex items-center space-x-1 transition-colors">
+              <Headphones className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Canal Sintonía</span>
+            </a>
             <a href="#presupuesto" className="hover:text-amber-800 transition-colors">Presupuesto</a>
-            <a href="#granja" className="hover:text-amber-800 transition-colors">El Retiro & Mapa</a>
+            <a href="#granja" className="hover:text-amber-800 transition-colors">El Retiro</a>
             <a href="#participantes" className="hover:text-amber-800 transition-colors">Quiénes Somos</a>
             <a href="#donar" className="hover:text-amber-800 transition-colors">Cómo Donar</a>
           </nav>
 
           <div className="flex items-center space-x-2">
+            <button
+              type="button"
+              onClick={() => openPortalTab('canal_espiritual')}
+              title="Entrar al Canal de Video y Audio del Portal del Proseminario"
+              className="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer shadow-2xs"
+            >
+              <Headphones className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden sm:inline">Portal & Canal</span>
+            </button>
             <button
               onClick={handleShare}
               title="Compartir mensaje de campaña en 3 idiomas"
@@ -369,6 +395,96 @@ export const CrowdfundingLanding: React.FC = () => {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CANAL SINTONÍA PREVIEW (SPOTIFY-STYLE STREAMING CHANNEL INSIDE THE PORTAL) */}
+      <section id="canal-sintonia" className="py-16 sm:py-20 bg-gradient-to-b from-[#13100e] to-[#1c1612] text-white border-t border-stone-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
+                <span>Portal del Proseminario • Canal de Video & Audio</span>
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-bold font-serif-sacred text-stone-100 leading-tight">
+                Canal Sintonía: Conexión Espiritual y Vida Cotidiana
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-300 font-serif leading-relaxed">
+                Un espacio abierto al estilo Spotify dentro de nuestro portal donde compartimos videos, meditaciones guiadas y reflexiones breves para cultivar la presencia espiritual en medio del trabajo, el hogar y la rutina diaria.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => openPortalTab('canal_espiritual')}
+                className="px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-lg transition-all cursor-pointer"
+              >
+                <Headphones className="w-4 h-4" />
+                <span>Abrir Canal Completo ({mediaEpisodes.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openPortalTab('inicio')}
+                className="px-4 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-stone-200 font-semibold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5 text-amber-300" />
+                <span>Ir al Portal</span>
+              </button>
+            </div>
+          </div>
+
+          {/* 4 Featured Episodes Shelf */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {mediaEpisodes.slice(0, 4).map(ep => (
+              <div
+                key={ep.id}
+                onClick={() => playEpisode(ep, true)}
+                className="bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-emerald-400/50 rounded-2xl p-3.5 transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+              >
+                <div className="space-y-3">
+                  <div className="relative aspect-square rounded-xl overflow-hidden bg-stone-900 border border-white/10">
+                    <img
+                      src={ep.coverImage}
+                      alt={ep.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-bold uppercase text-white flex items-center space-x-1 border border-white/10">
+                      {ep.format === 'video' ? (
+                        <>
+                          <Video className="w-3 h-3 text-emerald-400" />
+                          <span>Video</span>
+                        </>
+                      ) : (
+                        <>
+                          <Headphones className="w-3 h-3 text-amber-300" />
+                          <span>Audio</span>
+                        </>
+                      )}
+                    </span>
+                    <div className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-full bg-emerald-500 text-stone-950 flex items-center justify-center shadow-lg opacity-95 group-hover:scale-110 transition-transform">
+                      <Play className="w-4 h-4 fill-stone-950 ml-0.5" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-sm text-white line-clamp-2 leading-snug group-hover:text-emerald-300 transition-colors">
+                      {ep.title}
+                    </h4>
+                    <p className="text-[11px] text-stone-400 mt-1 line-clamp-2">
+                      {ep.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400">
+                  <span className="truncate pr-2">{ep.author}</span>
+                  <span className="font-mono shrink-0">{ep.durationLabel}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -12,7 +12,8 @@ import {
   AttendanceStatus,
   ContributionDonation,
   ProseminarClass,
-  UserRole
+  UserRole,
+  MediaEpisode
 } from '../types';
 import { 
   SEED_PRIEST_ARTICLES, 
@@ -25,7 +26,8 @@ import {
   SEED_ATTENDANCE_SESSIONS,
   SEED_FUNDRAISER,
   SEED_IMMERSION_TRIP,
-  SEED_CLASSES
+  SEED_CLASSES,
+  SEED_MEDIA_EPISODES
 } from '../data/seedData';
 
 const KEYS = {
@@ -41,6 +43,8 @@ const KEYS = {
   TRIP: 'proseminario_trip_v2',
   CLASSES: 'proseminario_classes_v2',
   USERS: 'proseminario_users_v5',
+  MEDIA_EPISODES: 'proseminario_media_episodes_v1',
+  MEDIA_FAVORITES: 'proseminario_media_favorites_v1',
 };
 
 function getFromStorage<T>(key: string, defaultValue: T): T {
@@ -356,6 +360,46 @@ export const StorageService = {
     setToStorage(KEYS.ACTIVE_USER, user);
   },
 
+  // Streaming Media Channel (Spotify-style Video & Audio)
+  getMediaEpisodes(): MediaEpisode[] {
+    return getFromStorage(KEYS.MEDIA_EPISODES, SEED_MEDIA_EPISODES);
+  },
+  saveMediaEpisodes(episodes: MediaEpisode[]) {
+    setToStorage(KEYS.MEDIA_EPISODES, episodes);
+  },
+  addMediaEpisode(episode: MediaEpisode): MediaEpisode[] {
+    const episodes = [episode, ...this.getMediaEpisodes()];
+    this.saveMediaEpisodes(episodes);
+    return episodes;
+  },
+  incrementEpisodePlay(episodeId: string): MediaEpisode[] {
+    const episodes = this.getMediaEpisodes();
+    const updated = episodes.map(ep =>
+      ep.id === episodeId ? { ...ep, playsCount: ep.playsCount + 1 } : ep
+    );
+    this.saveMediaEpisodes(updated);
+    return updated;
+  },
+  getFavoriteEpisodeIds(): string[] {
+    return getFromStorage<string[]>(KEYS.MEDIA_FAVORITES, ['ep_1', 'ep_2']);
+  },
+  toggleFavoriteEpisode(episodeId: string): { favorites: string[]; episodes: MediaEpisode[] } {
+    const favs = this.getFavoriteEpisodeIds();
+    const isFav = favs.includes(episodeId);
+    const updatedFavs = isFav ? favs.filter(id => id !== episodeId) : [...favs, episodeId];
+    setToStorage(KEYS.MEDIA_FAVORITES, updatedFavs);
+
+    const episodes = this.getMediaEpisodes().map(ep => {
+      if (ep.id !== episodeId) return ep;
+      return {
+        ...ep,
+        likesCount: Math.max(0, ep.likesCount + (isFav ? -1 : 1))
+      };
+    });
+    this.saveMediaEpisodes(episodes);
+    return { favorites: updatedFavs, episodes };
+  },
+
   // Reset to initial seed
   resetAll() {
     localStorage.removeItem(KEYS.ARTICLES);
@@ -370,5 +414,7 @@ export const StorageService = {
     localStorage.removeItem(KEYS.TRIP);
     localStorage.removeItem(KEYS.CLASSES);
     localStorage.removeItem(KEYS.USERS);
+    localStorage.removeItem(KEYS.MEDIA_EPISODES);
+    localStorage.removeItem(KEYS.MEDIA_FAVORITES);
   }
 };
