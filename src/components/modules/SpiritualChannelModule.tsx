@@ -19,7 +19,12 @@ import {
   Sprout,
   Flame,
   MessageCircle,
-  Check
+  Check,
+  MapPin,
+  HeartHandshake,
+  CalendarDays,
+  GraduationCap,
+  ArrowRight
 } from 'lucide-react';
 
 const CATEGORY_META: Record<
@@ -63,6 +68,11 @@ export const SpiritualChannelModule: React.FC = () => {
     playEpisode,
     toggleFavoriteEpisode,
     addMediaEpisode,
+    setActiveTab,
+    setViewMode,
+    immersionTrip,
+    fundraiser,
+    classes,
     activeUser
   } = useApp();
 
@@ -240,7 +250,7 @@ export const SpiritualChannelModule: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
                     <Radio className="w-3.5 h-3.5 animate-pulse" />
-                    <span>Canal Sintonía • Espíritu & Vida Cotidiana</span>
+                    <span>Aquí y Ahora • Plataforma Audiovisual (Videos & Podcasts)</span>
                   </div>
 
                   <button
@@ -249,15 +259,15 @@ export const SpiritualChannelModule: React.FC = () => {
                     className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center space-x-1.5 shadow-md transition-all cursor-pointer"
                   >
                     <Plus className="w-4 h-4 stroke-[2.5]" />
-                    <span>Subir Episodio (Video / Audio)</span>
+                    <span>Subir Video o Podcast</span>
                   </button>
                 </div>
 
                 <div>
                   <span className="text-[11px] uppercase tracking-widest text-amber-300/90 font-bold">
                     {currentEpisode?.id === featuredEpisode.id
-                      ? 'Reproduciendo ahora en el canal'
-                      : 'Episodio Destacado'}
+                      ? 'En reproducción • Conexión Espiritual y Vida Cotidiana'
+                      : 'Estreno Destacado • Aquí y Ahora'}
                   </span>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif-sacred text-white leading-tight mt-0.5">
                     {featuredEpisode.title}
@@ -629,6 +639,114 @@ export const SpiritualChannelModule: React.FC = () => {
         </div>
       </div>
 
+      {/* Secondary Community & Proseminar Spaces Strip */}
+      <div className="rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-stone-400 block">
+              Espacios Complementarios de la Comunidad
+            </span>
+            <h3 className="text-base sm:text-lg font-serif-sacred font-bold text-stone-800">
+              Vida del Proseminario, Inmersión y Formación
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab('inicio')}
+            className="text-xs font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center space-x-1 cursor-pointer self-start sm:self-auto"
+          >
+            <span>Ver tablero general del Proseminario</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('inmersion')}
+            className="text-left p-3.5 rounded-2xl bg-stone-50 hover:bg-emerald-50/60 border border-stone-200 hover:border-emerald-300 transition-all group cursor-pointer"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                <MapPin className="w-4 h-4" />
+              </span>
+              <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                {immersionTrip.datesText}
+              </span>
+            </div>
+            <h4 className="font-bold text-stone-900 text-xs sm:text-sm font-serif">
+              Inmersión Granja Épicos
+            </h4>
+            <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+              Mapa, ritmo diario y preparativos del retiro.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('landing')}
+            className="text-left p-3.5 rounded-2xl bg-stone-50 hover:bg-amber-50/70 border border-stone-200 hover:border-amber-300 transition-all group cursor-pointer"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+                <HeartHandshake className="w-4 h-4" />
+              </span>
+              <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-full">
+                {Math.round((fundraiser.currentAmount / fundraiser.goalAmount) * 100)}%
+              </span>
+            </div>
+            <h4 className="font-bold text-stone-900 text-xs sm:text-sm font-serif">
+              Campaña Solidaria
+            </h4>
+            <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+              Fondo comunitario, flyers y canales de aporte.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('calendario_clases')}
+            className="text-left p-3.5 rounded-2xl bg-stone-50 hover:bg-stone-100 border border-stone-200 hover:border-stone-300 transition-all group cursor-pointer"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="w-7 h-7 rounded-lg bg-stone-200 text-stone-700 flex items-center justify-center">
+                <CalendarDays className="w-4 h-4" />
+              </span>
+              <span className="text-[10px] font-semibold text-stone-600">
+                {classes.length} encuentros
+              </span>
+            </div>
+            <h4 className="font-bold text-stone-900 text-xs sm:text-sm font-serif">
+              Calendario & Clases
+            </h4>
+            <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+              Temarios, sacerdotes y apuntes de cursada.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('estudio')}
+            className="text-left p-3.5 rounded-2xl bg-stone-50 hover:bg-blue-50/50 border border-stone-200 hover:border-blue-300 transition-all group cursor-pointer"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center">
+                <GraduationCap className="w-4 h-4" />
+              </span>
+              <span className="text-[10px] font-semibold text-blue-800">
+                Biblioteca
+              </span>
+            </div>
+            <h4 className="font-bold text-stone-900 text-xs sm:text-sm font-serif">
+              Bibliografía & Dudas
+            </h4>
+            <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+              Textos formativos, resúmenes y foro de preguntas.
+            </p>
+          </button>
+        </div>
+      </div>
+
       {/* Modal: Inspect Episode Details & Daily Practice */}
       <Modal
         isOpen={Boolean(inspectedEpisode)}
@@ -717,8 +835,8 @@ export const SpiritualChannelModule: React.FC = () => {
       <Modal
         isOpen={isUploadModalOpen}
         onClose={() => setIsUploadModalOpen(false)}
-        title="Subir Contenido al Canal Sintonía"
-        subtitle="Comparte un video, charla, podcast o meditación sobre conexión espiritual y vida cotidiana"
+        title="Subir Contenido a Aquí y Ahora"
+        subtitle="Publica un video, podcast o meditación sobre conexión espiritual y vida cotidiana"
         maxWidth="2xl"
       >
         <form onSubmit={handlePublishEpisode} className="space-y-4">

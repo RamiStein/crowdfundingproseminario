@@ -180,9 +180,9 @@ export const CrowdfundingLanding: React.FC = () => {
           {/* Nav Links & Action */}
           <nav className="hidden lg:flex items-center space-x-5 text-xs font-semibold text-stone-600">
             <a href="#video" className="hover:text-amber-800 transition-colors">¿Para qué es?</a>
-            <a href="#canal-sintonia" className="hover:text-emerald-800 text-emerald-900 font-bold flex items-center space-x-1 transition-colors">
+              <a href="#canal-sintonia" className="hover:text-emerald-800 text-emerald-900 font-bold flex items-center space-x-1 transition-colors">
               <Headphones className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Canal Sintonía</span>
+              <span>Aquí y Ahora Media</span>
             </a>
             <a href="#presupuesto" className="hover:text-amber-800 transition-colors">Presupuesto</a>
             <a href="#granja" className="hover:text-amber-800 transition-colors">El Retiro</a>
@@ -194,11 +194,11 @@ export const CrowdfundingLanding: React.FC = () => {
             <button
               type="button"
               onClick={() => openPortalTab('canal_espiritual')}
-              title="Entrar al Canal de Video y Audio del Portal del Proseminario"
+              title="Volver a la página principal: Plataforma Audiovisual Aquí y Ahora"
               className="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer shadow-2xs"
             >
               <Headphones className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">Portal & Canal</span>
+              <span className="hidden sm:inline">Ir a Aquí y Ahora (Inicio)</span>
             </button>
             <button
               onClick={handleShare}

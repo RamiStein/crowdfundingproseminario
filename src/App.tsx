@@ -31,6 +31,8 @@ const MainLayout: React.FC = () => {
   } = useApp();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
+  const isMainAudiovisualHome = activeTab === 'canal_espiritual';
+
   // Global keyboard shortcut: Ctrl+K or Cmd+K to open Search in Portal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -49,8 +51,8 @@ const MainLayout: React.FC = () => {
         <CrowdfundingLanding />
       ) : (
         <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-stone-800">
-          {/* Liturgical Season Atmospheric Ribbon */}
-          <LiturgicalRibbon />
+          {/* Liturgical Season Atmospheric Ribbon (shown on secondary proseminar modules) */}
+          {!isMainAudiovisualHome && <LiturgicalRibbon />}
 
           {/* Main Portal Header */}
           <Header

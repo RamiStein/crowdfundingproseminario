@@ -12,16 +12,16 @@ export const Footer: React.FC = () => {
           {/* Col 1: Identity */}
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center space-x-2 text-stone-900 font-serif-sacred text-lg font-bold">
-              <div className="w-7 h-7 rounded-lg bg-amber-800 text-amber-200 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-stone-900 text-emerald-400 flex items-center justify-center">
                 <Flame className="w-4 h-4" />
               </div>
-              <span>Aquí y Ahora • Proseminario</span>
+              <span>Aquí y Ahora • Plataforma Audiovisual</span>
             </div>
             <p className="text-stone-600 text-xs leading-relaxed max-w-md">
-              Plataforma integradora de estudio, comunión fraternal y discernimiento vocacional para los participantes del Proseminario de la Comunidad de Cristianos (Movimiento para la Renovación Religiosa de orientación antroposófica).
+              Plataforma de contenido audiovisual (videos, podcasts y meditaciones) sobre conexión espiritual y vida cotidiana, acompañada por los espacios formativos y comunitarios del Proseminario de la Comunidad de Cristianos.
             </p>
             <p className="text-[11px] text-stone-500 italic font-serif">
-              «Vivir en el Aquí y Ahora es anclar el espíritu en cada acción sacramental cotidiana.»
+              «Vivir en el Aquí y Ahora es anclar el espíritu en cada acción cotidiana.»
             </p>
           </div>
 

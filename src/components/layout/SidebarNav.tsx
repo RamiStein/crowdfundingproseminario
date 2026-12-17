@@ -1,18 +1,17 @@
 import React from 'react';
 import { useApp, ActiveTab } from '../../context/AppContext';
-import { 
-  Home, 
-  MapPin, 
-  HeartHandshake, 
-  UserCheck, 
-  GraduationCap, 
-  Video, 
+import {
+  LayoutGrid,
+  MapPin,
+  HeartHandshake,
+  UserCheck,
+  GraduationCap,
+  Video,
   Newspaper,
-  Sparkles,
-  Calendar,
   CalendarDays,
   Headphones,
-  ArrowLeft
+  Radio,
+  ExternalLink
 } from 'lucide-react';
 
 interface SidebarNavProps {
@@ -20,11 +19,11 @@ interface SidebarNavProps {
 }
 
 export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
-  const { 
-    activeTab, 
-    setActiveTab, 
+  const {
+    activeTab,
+    setActiveTab,
     setViewMode,
-    fundraiser, 
+    fundraiser,
     availableUsers,
     articles,
     classes,
@@ -33,69 +32,60 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
 
   const percentage = Math.round((fundraiser.currentAmount / fundraiser.goalAmount) * 100);
 
-  const navItems: Array<{
+  const secondaryItems: Array<{
     id: ActiveTab;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     badge?: string | number;
     badgeColor?: string;
   }> = [
-    { 
-      id: 'inicio', 
-      label: 'Inicio (Aquí y Ahora)', 
-      icon: Home 
+    {
+      id: 'inicio',
+      label: 'Resumen del Portal',
+      icon: LayoutGrid
     },
-    { 
-      id: 'canal_espiritual', 
-      label: 'Canal Sintonía (Video/Audio)', 
-      icon: Headphones, 
-      badge: `${mediaEpisodes.length}`,
-      badgeColor: 'bg-emerald-950 text-emerald-300 border-emerald-700 font-bold'
-    },
-    { 
-      id: 'inmersion', 
-      label: 'Viaje Granja Épicos', 
-      icon: MapPin, 
+    {
+      id: 'inmersion',
+      label: 'Inmersión Granja Épicos',
+      icon: MapPin,
       badge: 'Ene 11-20',
-      badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold'
+      badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200'
     },
-    { 
-      id: 'recaudacion', 
-      label: 'Fondo Solidario & Video', 
+    {
+      id: 'recaudacion',
+      label: 'Fondo Solidario',
       icon: HeartHandshake,
       badge: `${percentage}%`,
-      badgeColor: 'bg-amber-100 text-amber-950 border-amber-300 font-bold'
+      badgeColor: 'bg-amber-50 text-amber-900 border-amber-200'
     },
-    { 
-      id: 'asistencia', 
-      label: 'Comunidad & Asistencia', 
-      icon: UserCheck, 
-      badge: `${availableUsers.length}`,
-      badgeColor: 'bg-stone-100 text-stone-700 border-stone-200'
+    {
+      id: 'calendario_clases',
+      label: 'Calendario de Clases',
+      icon: CalendarDays,
+      badge: classes.length
     },
-    { 
-      id: 'calendario_clases', 
-      label: 'Calendario de Clases', 
-      icon: CalendarDays, 
-      badge: `${classes.length} clases`,
-      badgeColor: 'bg-amber-100 text-amber-900 border-amber-300 font-bold'
+    {
+      id: 'estudio',
+      label: 'Estudio & Bibliografía',
+      icon: GraduationCap
     },
-    { 
-      id: 'estudio', 
-      label: 'Estudio & Formación', 
-      icon: GraduationCap 
+    {
+      id: 'salas_cartelera',
+      label: 'Salas & Cartelera',
+      icon: Video
     },
-    { 
-      id: 'salas_cartelera', 
-      label: 'Salas & Cartelera', 
-      icon: Video 
+    {
+      id: 'noticias',
+      label: 'Cartas Pastorales',
+      icon: Newspaper,
+      badge: articles.length
     },
-    { 
-      id: 'noticias', 
-      label: 'Cartas de Sacerdotes', 
-      icon: Newspaper, 
-      badge: articles.length 
-    },
+    {
+      id: 'asistencia',
+      label: 'Comunidad & Asistencia',
+      icon: UserCheck,
+      badge: availableUsers.length
+    }
   ];
 
   const handleSelect = (tab: ActiveTab) => {
@@ -103,31 +93,77 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
     if (onItemClick) onItemClick();
   };
 
+  const isStreamingActive = activeTab === 'canal_espiritual';
+
   return (
-    <aside className="w-full md:w-64 shrink-0 space-y-6">
-      {/* Navigation Menu */}
-      <nav className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-xs space-y-1">
-        <div className="px-3 py-2 text-[11px] font-bold text-stone-400 uppercase tracking-wider">
-          Menú del Proseminario
+    <aside className="w-full md:w-64 shrink-0 space-y-4">
+      {/* PRIMARY BLOCK: Aquí y Ahora Audiovisual Platform */}
+      <div className="bg-gradient-to-br from-[#191512] via-[#14110f] to-[#0f1712] rounded-2xl border border-stone-800 p-3 text-white shadow-md space-y-2">
+        <div className="px-2 pt-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+          <span className="flex items-center space-x-1.5">
+            <Radio className="w-3 h-3 animate-pulse" />
+            <span>Espacio Principal</span>
+          </span>
+          <span className="text-stone-400 font-mono">{mediaEpisodes.length} ep.</span>
         </div>
 
-        {navItems.map((item) => {
+        <button
+          type="button"
+          onClick={() => handleSelect('canal_espiritual')}
+          className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            isStreamingActive
+              ? 'bg-emerald-500 text-stone-950 shadow-md'
+              : 'bg-white/10 hover:bg-white/15 text-white'
+          }`}
+        >
+          <div className="flex items-center space-x-2.5 truncate">
+            <Headphones
+              className={`w-4 h-4 shrink-0 ${
+                isStreamingActive ? 'text-stone-950' : 'text-emerald-400'
+              }`}
+            />
+            <span className="truncate">Aquí y Ahora • Media</span>
+          </div>
+          <span
+            className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+              isStreamingActive
+                ? 'bg-stone-950/15 text-stone-950'
+                : 'bg-emerald-500/20 text-emerald-300'
+            }`}
+          >
+            Play
+          </span>
+        </button>
+
+        <p className="px-2 pb-1 text-[11px] text-stone-400 leading-snug">
+          Videos, podcasts y meditaciones sobre conexión espiritual y vida cotidiana.
+        </p>
+      </div>
+
+      {/* SECONDARY BLOCK: Comunidad & Proseminario */}
+      <nav className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-2xs space-y-1">
+        <div className="px-3 py-1.5 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+          Espacios del Proseminario
+        </div>
+
+        {secondaryItems.map(item => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => handleSelect(item.id)}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all group ${
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group cursor-pointer ${
                 isActive
-                  ? 'bg-amber-800 text-white shadow-sm font-semibold'
+                  ? 'bg-stone-900 text-white shadow-2xs font-semibold'
                   : 'text-stone-600 hover:text-stone-900 hover:bg-[#F9F7F4]'
               }`}
             >
-              <div className="flex items-center space-x-3 truncate">
+              <div className="flex items-center space-x-2.5 truncate">
                 <Icon
                   className={`w-4 h-4 transition-colors shrink-0 ${
-                    isActive ? 'text-amber-200' : 'text-stone-400 group-hover:text-amber-700'
+                    isActive ? 'text-amber-300' : 'text-stone-400 group-hover:text-amber-700'
                   }`}
                 />
                 <span className="truncate">{item.label}</span>
@@ -135,12 +171,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
 
               {item.badge !== undefined && (
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-bold ml-2 shrink-0 ${
-                    item.badgeColor 
-                      ? item.badgeColor 
-                      : isActive 
-                        ? 'bg-amber-900/80 text-amber-100 border border-amber-700' 
-                        : 'bg-stone-100 text-stone-600 border border-stone-200'
+                  className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ml-2 shrink-0 border ${
+                    isActive
+                      ? 'bg-white/15 text-stone-100 border-white/20'
+                      : item.badgeColor || 'bg-stone-100 text-stone-500 border-stone-200'
                   }`}
                 >
                   {item.badge}
@@ -149,44 +183,24 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
             </button>
           );
         })}
+
+        <div className="pt-2 mt-2 border-t border-stone-100">
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('landing');
+              if (onItemClick) onItemClick();
+            }}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-amber-900 hover:bg-amber-50/80 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center space-x-2 truncate">
+              <HeartHandshake className="w-4 h-4 text-amber-700 shrink-0" />
+              <span className="truncate">Página Campaña Solidaria</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-amber-700/70 shrink-0" />
+          </button>
+        </div>
       </nav>
-
-      {/* Back to Public Crowdfunding Campaign Button */}
-      <button
-        type="button"
-        onClick={() => {
-          setViewMode('landing');
-          if (onItemClick) onItemClick();
-        }}
-        className="w-full py-2.5 px-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/90 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
-      >
-        <span className="flex items-center space-x-2">
-          <ArrowLeft className="w-3.5 h-3.5 text-amber-800" />
-          <span>Volver a Campaña Pública</span>
-        </span>
-        <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-      </button>
-
-      {/* Immersion Trip Mini-Teaser */}
-      <div 
-        onClick={() => setActiveTab('inmersion')}
-        className="hidden md:block bg-gradient-to-br from-[#1C2618] to-[#2A3723] border border-emerald-900/50 rounded-2xl p-4 text-xs text-white shadow-xs cursor-pointer hover:border-emerald-500 transition-all group"
-      >
-        <div className="flex items-center space-x-1.5 text-emerald-300 font-bold mb-1">
-          <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-          <span className="text-[10px] uppercase tracking-wider">Próxima Inmersión</span>
-        </div>
-        <h4 className="font-serif-sacred font-bold text-sm text-stone-100 group-hover:text-emerald-200 transition-colors">
-          Granja Épicos
-        </h4>
-        <p className="text-[11px] text-stone-300 mt-0.5">
-          11 al 20 de Enero • Exaltación de la Cruz, Bs. As.
-        </p>
-        <div className="mt-2 text-[10px] text-amber-300 font-semibold flex items-center justify-between border-t border-white/10 pt-2">
-          <span>Ver mapa y programa</span>
-          <span>→</span>
-        </div>
-      </div>
     </aside>
   );
 };

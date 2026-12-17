@@ -132,15 +132,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [viewMode, setViewModeState] = useState<ViewMode>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash;
-      if (hash === '#portal' || hash === '#canal') return 'portal';
+      if (hash === '#campana' || hash === '#donar' || hash === '#crowdfunding') {
+        return 'landing';
+      }
     }
-    return 'landing';
+    return 'portal';
   });
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
-    if (typeof window !== 'undefined' && window.location.hash === '#canal') {
-      return 'canal_espiritual';
+    if (typeof window !== 'undefined' && window.location.hash === '#resumen') {
+      return 'inicio';
     }
-    return 'inicio';
+    return 'canal_espiritual';
   });
   const [activeUser, setActiveUserState] = useState<UserProfile>(StorageService.getActiveUser());
   const [availableUsers, setAvailableUsers] = useState<UserProfile[]>(StorageService.getUsers());
