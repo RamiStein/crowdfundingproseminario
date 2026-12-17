@@ -43,7 +43,7 @@ const KEYS = {
   TRIP: 'proseminario_trip_v2',
   CLASSES: 'proseminario_classes_v2',
   USERS: 'proseminario_users_v5',
-  MEDIA_EPISODES: 'proseminario_media_episodes_v1',
+  MEDIA_EPISODES: 'proseminario_media_episodes_v2',
   MEDIA_FAVORITES: 'proseminario_media_favorites_v1',
 };
 

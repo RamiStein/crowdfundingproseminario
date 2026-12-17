@@ -31,9 +31,9 @@ const MainLayout: React.FC = () => {
   } = useApp();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
-  const isMainAudiovisualHome = activeTab === 'canal_espiritual';
+  const isMainAudiovisualHome = viewMode === 'portal' && activeTab === 'canal_espiritual';
 
-  // Global keyboard shortcut: Ctrl+K or Cmd+K to open Search in Portal
+  // Global keyboard shortcut: Ctrl+K or Cmd+K to open Search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -46,39 +46,36 @@ const MainLayout: React.FC = () => {
   }, [setIsSearchModalOpen]);
 
   return (
-    <div className={currentEpisode ? 'pb-20' : ''}>
+    <div className={!isMainAudiovisualHome && currentEpisode ? 'pb-20' : ''}>
       {viewMode === 'landing' ? (
         <CrowdfundingLanding />
+      ) : isMainAudiovisualHome ? (
+        /* FULL-VIEWPORT SPOTIFY-STYLE 3-COLUMN APP SHELL (Left Themes | Center Feed | Right Author & Activity) */
+        <SpiritualChannelModule />
       ) : (
+        /* SECONDARY PROSEMINAR COMMUNITY PORTAL MODULES */
         <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-stone-800">
-          {/* Liturgical Season Atmospheric Ribbon (shown on secondary proseminar modules) */}
-          {!isMainAudiovisualHome && <LiturgicalRibbon />}
+          <LiturgicalRibbon />
 
-          {/* Main Portal Header */}
           <Header
             onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
             isMobileNavOpen={isMobileNavOpen}
           />
 
-          {/* Mobile Drawer Navigation */}
           {isMobileNavOpen && (
             <div className="md:hidden border-b border-stone-200 bg-white p-4 shadow-lg animate-in slide-in-from-top-4 duration-200">
               <SidebarNav onItemClick={() => setIsMobileNavOpen(false)} />
             </div>
           )}
 
-          {/* Main Content Body */}
           <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             <div className="flex flex-col md:flex-row gap-6 sm:gap-8 items-start">
-              {/* Desktop Sidebar Navigation */}
               <div className="hidden md:block">
                 <SidebarNav />
               </div>
 
-              {/* Dynamic Module Content View */}
               <main className="flex-1 w-full min-w-0">
                 {activeTab === 'inicio' && <OverviewModule />}
-                {activeTab === 'canal_espiritual' && <SpiritualChannelModule />}
                 {activeTab === 'inmersion' && <TripModule />}
                 {activeTab === 'recaudacion' && <FundraiserModule />}
                 {activeTab === 'asistencia' && <AttendanceModule />}
@@ -90,10 +87,8 @@ const MainLayout: React.FC = () => {
             </div>
           </div>
 
-          {/* Footer */}
           <Footer />
 
-          {/* Video Call Modal */}
           <JitsiVideoModal
             meeting={activeMeetingForCall}
             onClose={() => setActiveMeetingForCall(null)}

@@ -261,6 +261,9 @@ export interface MediaEpisode {
   subtitle: string;
   author: string;
   authorRole: string;
+  authorAvatar?: string;
+  authorBio?: string;
+  currentProjectOrActivity?: string; // Lo que el autor y el grupo están haciendo actualmente
   category: MediaCategory;
   format: MediaFormat;
   durationSeconds: number;

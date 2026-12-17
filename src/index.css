@@ -49,3 +49,19 @@
   background: linear-gradient(135deg, #854d0e 0%, #a16207 100%);
   color: #fff;
 }
+
+/* Dark Spotify-style scrollbars inside the audiovisual platform */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -390,16 +390,16 @@ export const PersistentMediaPlayer: React.FC = () => {
       )}
 
       {/* Bottom Persistent Spotify-Style Dock */}
-      <div className="fixed bottom-0 inset-x-0 z-50 bg-[#12100e]/95 backdrop-blur-xl border-t border-stone-800 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
+      <div className="fixed bottom-0 inset-x-0 z-50 bg-black/95 backdrop-blur-xl border-t border-white/10 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
         {/* Thin top progress highlight on mobile */}
-        <div className="sm:hidden w-full h-1 bg-stone-800">
+        <div className="sm:hidden w-full h-1 bg-neutral-800">
           <div
             className="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between gap-3">
+        <div className="w-full mx-auto px-3 sm:px-5 h-20 flex items-center justify-between gap-3">
           {/* Left: Cover, Title, Author & Favorite */}
           <div className="flex items-center space-x-3 min-w-0 flex-1 sm:max-w-xs">
             <div
