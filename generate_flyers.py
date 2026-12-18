@@ -393,7 +393,7 @@ def generate_vertical_story():
 
     # --- QR & OFFICIAL WEBSITE FOOTER ---
     qr_block_y = c2_y + c2_h + 34
-    qr_img = create_qr("https://crowdfundingproseminario.vercel.app", size=180)
+    qr_img = create_qr("https://proseminario.online/#donar", size=180)
     qr_x = cx + 45
     canvas.alpha_composite(qr_img, (qr_x, qr_block_y))
 
@@ -407,7 +407,7 @@ def generate_vertical_story():
     )
     draw.text(
         (text_x, qr_block_y + 56),
-        "crowdfundingproseminario.vercel.app",
+        "proseminario.online",
         font=font_url,
         fill=TEXT_WHITE,
         anchor="lm",
@@ -704,7 +704,7 @@ def generate_square_post():
     # Right Column: QR Code & Call to Action (horizontally centered in right pane)
     right_pane_center_x = div_x + (card_w - (div_x - cx)) // 2
     qr_size = 180
-    qr_img = create_qr("https://crowdfundingproseminario.vercel.app", size=qr_size)
+    qr_img = create_qr("https://proseminario.online/#donar", size=qr_size)
     qr_x = right_pane_center_x - (qr_size + 4) // 2
     qr_y = cy + 46
     canvas.alpha_composite(qr_img, (qr_x, qr_y))
@@ -734,7 +734,7 @@ def generate_square_post():
     # Footer
     draw.text(
         (WIDTH // 2, cy + card_h + 38),
-        "Web oficial: crowdfundingproseminario.vercel.app",
+        "Web oficial: proseminario.online",
         font=font_url,
         fill=TEXT_WHITE,
         anchor="mm",

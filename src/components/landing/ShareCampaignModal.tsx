@@ -31,7 +31,13 @@ export const ShareCampaignModal: React.FC<ShareCampaignModalProps> = ({
   const [selectedLang, setSelectedLang] = useState<SupportedLanguage>('es');
   const [copiedType, setCopiedType] = useState<'all' | 'link' | null>(null);
 
-  const siteUrl = typeof window !== 'undefined' ? window.location.href : 'https://crowdfundingproseminario.vercel.app';
+  const siteUrl =
+    typeof window !== 'undefined' &&
+    !window.location.hostname.includes('localhost') &&
+    !window.location.hostname.includes('vercel.app') &&
+    !window.location.hostname.includes('github.io')
+      ? window.location.origin + '/#donar'
+      : 'https://proseminario.online/#donar';
   const currentData = MULTILINGUAL_DATA[selectedLang];
   const fullShareText = GET_SHARE_MESSAGE_WITH_LINK(selectedLang, siteUrl);
 
