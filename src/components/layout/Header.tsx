@@ -11,7 +11,8 @@ import {
   Headphones,
   HeartHandshake,
   LayoutGrid,
-  Radio
+  Radio,
+  CalendarDays
 } from 'lucide-react';
 import { AuthModal } from '../common/AuthModal';
 
@@ -93,6 +94,17 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileNav, isMobileNavOp
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
                 <span>Comunidad & Cursada</span>
+              </button>
+
+              {/* Eventbrite-style Encounter Pill */}
+              <button
+                type="button"
+                onClick={() => setViewMode('event')}
+                className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#4A1D5E] hover:bg-[#3B154C] text-white border border-[#4A1D5E] text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                title="Inscripción al encuentro Nutrición Espiritual — Sábado 9 de enero"
+              >
+                <CalendarDays className="w-3.5 h-3.5 text-[#F0D496]" />
+                <span>Encuentro 9 Ene</span>
               </button>
 
               {/* Secondary Pill: Campaña Solidaria */}

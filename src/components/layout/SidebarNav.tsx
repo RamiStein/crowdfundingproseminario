@@ -184,7 +184,22 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ onItemClick }) => {
           );
         })}
 
-        <div className="pt-2 mt-2 border-t border-stone-100">
+        <div className="pt-2 mt-2 border-t border-stone-100 space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('event');
+              if (onItemClick) onItemClick();
+            }}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-[#4A1D5E] hover:bg-[#3B154C] text-white transition-colors cursor-pointer shadow-2xs"
+          >
+            <span className="flex items-center space-x-2 truncate">
+              <CalendarDays className="w-4 h-4 text-[#F0D496] shrink-0" />
+              <span className="truncate">Encuentro 9 Ene • Inscripción</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-[#F0D496]/80 shrink-0" />
+          </button>
+
           <button
             type="button"
             onClick={() => {

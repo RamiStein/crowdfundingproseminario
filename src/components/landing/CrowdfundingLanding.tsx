@@ -47,6 +47,7 @@ export const CrowdfundingLanding: React.FC = () => {
     mediaEpisodes,
     playEpisode,
     openPortalTab,
+    setViewMode,
     showToast
   } = useApp();
 
@@ -191,6 +192,15 @@ export const CrowdfundingLanding: React.FC = () => {
           </nav>
 
           <div className="flex items-center space-x-2">
+            <button
+              type="button"
+              onClick={() => setViewMode('event')}
+              title="Inscripción al encuentro Nutrición Espiritual (Sábado 9 de enero)"
+              className="px-3 py-2 rounded-xl bg-[#4A1D5E] hover:bg-[#3B154C] text-white text-xs font-bold flex items-center space-x-1.5 transition-colors cursor-pointer shadow-2xs"
+            >
+              <Calendar className="w-3.5 h-3.5 text-[#F0D496]" />
+              <span className="hidden sm:inline">Encuentro 9 Ene</span>
+            </button>
             <button
               type="button"
               onClick={() => openPortalTab('canal_espiritual')}

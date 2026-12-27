@@ -14,12 +14,41 @@ import {
   ImmersionTrip,
   ProseminarClass,
   MediaEpisode,
-  MediaPlaylist
+  MediaPlaylist,
+  EventRegistration
 } from '../types';
 import { StorageService } from '../services/storage';
 import { CURRENT_LITURGICAL_INFO, SEED_MEDIA_PLAYLISTS } from '../data/seedData';
 
-export type ViewMode = 'landing' | 'portal';
+export type ViewMode = 'landing' | 'portal' | 'event';
+
+function detectViewModeFromUrl(): ViewMode {
+  if (typeof window === 'undefined') return 'portal';
+  const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  if (
+    pathname.endsWith('/eventos') ||
+    pathname.endsWith('/encuentro') ||
+    pathname.endsWith('/nutricion-espiritual') ||
+    pathname.endsWith('/evento') ||
+    hash === '#eventos' ||
+    hash === '#encuentro' ||
+    hash === '#nutricion-espiritual' ||
+    hash === '#evento'
+  ) {
+    return 'event';
+  }
+  if (
+    pathname.endsWith('/campana') ||
+    pathname.endsWith('/donar') ||
+    hash === '#campana' ||
+    hash === '#donar' ||
+    hash === '#crowdfunding'
+  ) {
+    return 'landing';
+  }
+  return 'portal';
+}
 
 export type ActiveTab = 
   | 'inicio' 
@@ -110,6 +139,12 @@ interface AppContextType {
   toggleFavoriteEpisode: (episodeId: string) => void;
   addMediaEpisode: (episode: Omit<MediaEpisode, 'id' | 'publishedDate' | 'playsCount' | 'likesCount'>) => void;
 
+  // Event Registrations (Nutrición Espiritual)
+  eventRegistrations: EventRegistration[];
+  addEventRegistration: (reg: EventRegistration) => void;
+  toggleEventCheckIn: (id: string) => void;
+  deleteEventRegistration: (id: string) => void;
+
   // Search & Global state
   globalSearchQuery: string;
   setGlobalSearchQuery: (query: string) => void;
@@ -129,15 +164,7 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [viewMode, setViewModeState] = useState<ViewMode>(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash;
-      if (hash === '#campana' || hash === '#donar' || hash === '#crowdfunding') {
-        return 'landing';
-      }
-    }
-    return 'portal';
-  });
+  const [viewMode, setViewModeState] = useState<ViewMode>(detectViewModeFromUrl);
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#resumen') {
       return 'inicio';
@@ -172,6 +199,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isPlayingMedia, setIsPlayingMedia] = useState(false);
   const [isVideoStageExpanded, setIsVideoStageExpanded] = useState(true);
 
+  // Event Registrations State
+  const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>(() =>
+    StorageService.getEventRegistrations()
+  );
+
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [activeMeetingForCall, setActiveMeetingForCall] = useState<MeetingRoom | null>(null);
@@ -180,16 +212,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setViewMode = (mode: ViewMode) => {
     setViewModeState(mode);
     if (typeof window !== 'undefined') {
+      try {
+        if (window.location.protocol === 'file:') {
+          window.location.hash = mode === 'event' ? '#eventos' : mode === 'landing' ? '#campana' : '';
+        } else {
+          const nextUrl = mode === 'event' ? '/eventos' : mode === 'landing' ? '/#campana' : '/';
+          window.history.pushState({}, '', nextUrl);
+        }
+      } catch {
+        window.location.hash = mode === 'event' ? '#eventos' : mode === 'landing' ? '#campana' : '';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  // Sync viewMode with browser back/forward and hash changes
+  useEffect(() => {
+    const syncFromUrl = () => {
+      setViewModeState(detectViewModeFromUrl());
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
+  }, []);
+
+  // Sync document title when viewing standalone event page
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (viewMode === 'event') {
+      document.title =
+        'Nutrición Espiritual • Ciclo de Charlas y Taller | Sábado 9 de Enero — Inscripción';
+    } else {
+      document.title =
+        'Aquí y Ahora • Plataforma Audiovisual de Videos & Podcasts | Proseminario';
+    }
+  }, [viewMode]);
+
   const openPortalTab = (tab: ActiveTab) => {
     setActiveTab(tab);
-    setViewModeState('portal');
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setViewMode('portal');
   };
 
   // Initialize data from storage
@@ -207,6 +271,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setClasses(StorageService.getClasses());
     setMediaEpisodes(StorageService.getMediaEpisodes());
     setFavoriteEpisodeIds(StorageService.getFavoriteEpisodeIds());
+    setEventRegistrations(StorageService.getEventRegistrations());
   }, []);
 
   const showToast = (msg: string) => {
@@ -503,6 +568,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast(`Episodio «${newEp.title}» publicado en el canal`);
   };
 
+  const addEventRegistration = (reg: EventRegistration) => {
+    const updated = StorageService.addEventRegistration(reg);
+    setEventRegistrations(updated);
+    showToast(`¡Inscripción confirmada! Pase ${reg.code} generado para ${reg.fullName}.`);
+  };
+
+  const toggleEventCheckIn = (id: string) => {
+    const updated = StorageService.toggleEventCheckIn(id);
+    setEventRegistrations(updated);
+    const target = updated.find(r => r.id === id);
+    if (target) {
+      showToast(
+        target.checkedIn
+          ? `${target.fullName} acreditado/a en puerta.`
+          : `Se quitó la acreditación de ${target.fullName}.`
+      );
+    }
+  };
+
+  const deleteEventRegistration = (id: string) => {
+    const updated = StorageService.deleteEventRegistration(id);
+    setEventRegistrations(updated);
+    showToast('Inscripción eliminada del listado.');
+  };
+
   const resetData = () => {
     StorageService.resetAll();
     window.location.reload();
@@ -565,6 +655,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         closeMediaPlayer,
         toggleFavoriteEpisode,
         addMediaEpisode,
+        eventRegistrations,
+        addEventRegistration,
+        toggleEventCheckIn,
+        deleteEventRegistration,
         globalSearchQuery,
         setGlobalSearchQuery,
         isSearchModalOpen,

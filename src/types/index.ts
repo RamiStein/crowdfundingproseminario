@@ -290,3 +290,27 @@ export interface MediaPlaylist {
   categoryFilter?: MediaCategory;
   episodeIds?: string[];
 }
+
+// 6. Encuentro Abierto: Nutrición Espiritual (Inscripción estilo Eventbrite)
+export type EventTicketTier = 'sugerido' | 'solidario_mayor' | 'fraterno_abierto';
+
+export type EventPaymentMethod = 'transferencia' | 'efectivo_sede' | 'sin_cargo';
+
+export interface EventRegistration {
+  id: string;
+  code: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  quantity: number;
+  companions?: string;
+  ticketTier: EventTicketTier;
+  unitAmount: number;
+  totalAmount: number;
+  paymentMethod: EventPaymentMethod;
+  dietaryNote?: string;
+  referralSource?: string;
+  registeredAt: string;
+  checkedIn: boolean;
+  checkedInAt?: string;
+}

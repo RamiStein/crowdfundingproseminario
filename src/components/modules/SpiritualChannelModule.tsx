@@ -260,10 +260,11 @@ export const SpiritualChannelModule: React.FC = () => {
   };
 
   const secondaryCommunityLinks: Array<{
-    id: ActiveTab | 'campana_landing';
+    id: ActiveTab | 'campana_landing' | 'encuentro_evento';
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
+    { id: 'encuentro_evento', label: 'Encuentro 9 Ene • Inscripción', icon: CalendarDays },
     { id: 'inmersion', label: 'Inmersión Granja Épicos', icon: MapPin },
     { id: 'campana_landing', label: 'Campaña Solidaria', icon: HeartHandshake },
     { id: 'calendario_clases', label: 'Calendario de Clases', icon: CalendarDays },
@@ -383,6 +384,23 @@ export const SpiritualChannelModule: React.FC = () => {
         </div>
 
         <div className="space-y-1 pt-1">
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('event');
+              if (closeMobile) closeMobile();
+            }}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#4A1D5E] to-[#2E5526] hover:brightness-110 text-white border border-white/15 shadow-sm transition-all cursor-pointer mb-1.5"
+          >
+            <span className="flex items-center space-x-2 truncate">
+              <Sprout className="w-3.5 h-3.5 text-[#F0D496] shrink-0" />
+              <span className="truncate">Encuentro 9 Ene • Inscripción</span>
+            </span>
+            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/20 text-white shrink-0">
+              Nuevo
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -610,7 +628,9 @@ export const SpiritualChannelModule: React.FC = () => {
                       key={item.id}
                       type="button"
                       onClick={() => {
-                        if (item.id === 'campana_landing') {
+                        if (item.id === 'encuentro_evento') {
+                          setViewMode('event');
+                        } else if (item.id === 'campana_landing') {
                           setViewMode('landing');
                         } else {
                           setActiveTab(item.id);

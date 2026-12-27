@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { CrowdfundingLanding } from './components/landing/CrowdfundingLanding';
+import { EventRegistrationPage } from './components/events/EventRegistrationPage';
 import { Header } from './components/layout/Header';
 import { LiturgicalRibbon } from './components/layout/LiturgicalRibbon';
 import { SidebarNav } from './components/layout/SidebarNav';
@@ -46,8 +47,10 @@ const MainLayout: React.FC = () => {
   }, [setIsSearchModalOpen]);
 
   return (
-    <div className={!isMainAudiovisualHome && currentEpisode ? 'pb-20' : ''}>
-      {viewMode === 'landing' ? (
+    <div className={viewMode !== 'event' && !isMainAudiovisualHome && currentEpisode ? 'pb-20' : ''}>
+      {viewMode === 'event' ? (
+        <EventRegistrationPage />
+      ) : viewMode === 'landing' ? (
         <CrowdfundingLanding />
       ) : isMainAudiovisualHome ? (
         /* FULL-VIEWPORT SPOTIFY-STYLE 3-COLUMN APP SHELL (Left Themes | Center Feed | Right Author & Activity) */

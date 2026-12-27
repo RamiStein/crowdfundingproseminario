@@ -13,7 +13,8 @@ import {
   ContributionDonation,
   ProseminarClass,
   UserRole,
-  MediaEpisode
+  MediaEpisode,
+  EventRegistration
 } from '../types';
 import { 
   SEED_PRIEST_ARTICLES, 
@@ -45,6 +46,7 @@ const KEYS = {
   USERS: 'proseminario_users_v5',
   MEDIA_EPISODES: 'proseminario_media_episodes_v2',
   MEDIA_FAVORITES: 'proseminario_media_favorites_v1',
+  EVENT_REGISTRATIONS: 'proseminario_event_nutricion_v1',
 };
 
 function getFromStorage<T>(key: string, defaultValue: T): T {
@@ -400,6 +402,37 @@ export const StorageService = {
     return { favorites: updatedFavs, episodes };
   },
 
+  // Event Registrations (Nutrición Espiritual - Sábado 9 de enero)
+  getEventRegistrations(): EventRegistration[] {
+    return getFromStorage<EventRegistration[]>(KEYS.EVENT_REGISTRATIONS, []);
+  },
+  saveEventRegistrations(registrations: EventRegistration[]) {
+    setToStorage(KEYS.EVENT_REGISTRATIONS, registrations);
+  },
+  addEventRegistration(reg: EventRegistration): EventRegistration[] {
+    const updated = [reg, ...this.getEventRegistrations()];
+    this.saveEventRegistrations(updated);
+    return updated;
+  },
+  toggleEventCheckIn(id: string): EventRegistration[] {
+    const updated = this.getEventRegistrations().map(r => {
+      if (r.id !== id) return r;
+      const nextCheckedIn = !r.checkedIn;
+      return {
+        ...r,
+        checkedIn: nextCheckedIn,
+        checkedInAt: nextCheckedIn ? new Date().toISOString() : undefined
+      };
+    });
+    this.saveEventRegistrations(updated);
+    return updated;
+  },
+  deleteEventRegistration(id: string): EventRegistration[] {
+    const updated = this.getEventRegistrations().filter(r => r.id !== id);
+    this.saveEventRegistrations(updated);
+    return updated;
+  },
+
   // Reset to initial seed
   resetAll() {
     localStorage.removeItem(KEYS.ARTICLES);
@@ -416,5 +449,6 @@ export const StorageService = {
     localStorage.removeItem(KEYS.USERS);
     localStorage.removeItem(KEYS.MEDIA_EPISODES);
     localStorage.removeItem(KEYS.MEDIA_FAVORITES);
+    localStorage.removeItem(KEYS.EVENT_REGISTRATIONS);
   }
 };
