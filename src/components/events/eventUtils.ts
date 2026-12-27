@@ -27,7 +27,7 @@ export interface EventSponsor {
 
 export const EVENT_DETAILS = {
   title: 'Nutrición Espiritual',
-  subtitle: 'Ciclo de Charlas y Taller',
+  subtitle: 'Charla y Taller a Beneficio',
   eyebrow: 'Evento organizado por estudiantes del Proseminario',
   benefitText: 'A beneficio del viaje de inmersión de estudiantes del Proseminario.',
   dateShort: 'Sábado 9 de enero',
@@ -159,7 +159,7 @@ export function downloadEventIcs(): void {
     'DTSTAMP:20261227T022000Z',
     'DTSTART:20270109T162000Z',
     'DTEND:20270109T210000Z',
-    'SUMMARY:Nutrición Espiritual — Ciclo de Charlas y Taller',
+    'SUMMARY:Nutrición Espiritual — Charla y Taller a Beneficio',
     'DESCRIPTION:Evento organizado por estudiantes del Proseminario a beneficio de su viaje de inmersión. Expositores: Alex von Foerster y Juan Martín Richter (AABDA). Aporte sugerido: $21.000 (incluye jugo verde). Contribución fraterna y no excluyente.',
     'LOCATION:Sociedad Antroposófica en Buenos Aires\\, Crisólogo Larralde 2224\\, CABA',
     'STATUS:CONFIRMED',
@@ -205,7 +205,7 @@ export function buildWhatsAppRegistrationUrl(reg: EventRegistration): string {
 
 export function buildEventShareText(registrationUrl: string): string {
   return `🌿 *NUTRICIÓN ESPIRITUAL*
-_Ciclo de Charlas y Taller_
+_Charla y Taller a Beneficio (encuentro único)_
 
 Evento organizado por estudiantes del Proseminario, a beneficio de su viaje de inmersión.
 

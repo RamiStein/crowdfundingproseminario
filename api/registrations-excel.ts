@@ -84,7 +84,7 @@ export async function GET(request: Request): Promise<Response> {
     });
 
     const summaryData = [
-      ['Resumen — Nutrición Espiritual (Ciclo de Charlas y Taller)'],
+      ['Resumen — Nutrición Espiritual (Charla y Taller a Beneficio)'],
       ['Fecha del encuentro', 'Sábado 9 de enero de 2027 • 13:20 a 18:00 hs'],
       ['Sede', 'Sociedad Antroposófica en Buenos Aires (Crisólogo Larralde 2224)'],
       ['Última actualización', new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })],

@@ -244,7 +244,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (typeof document === 'undefined') return;
     if (viewMode === 'event') {
       document.title =
-        'Nutrición Espiritual • Ciclo de Charlas y Taller | Sábado 9 de Enero — Inscripción';
+        'Nutrición Espiritual • Charla y Taller a Beneficio | Sábado 9 de Enero — Inscripción';
     } else {
       document.title =
         'Aquí y Ahora • Plataforma Audiovisual de Videos & Podcasts | Proseminario';

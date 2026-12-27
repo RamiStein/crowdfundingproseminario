@@ -41,7 +41,7 @@ const FAQ_ITEMS = [
   },
   {
     q: '¿Qué incluye la jornada?',
-    a: 'El encuentro incluye el ciclo completo de charlas y taller junto a Alex von Foerster y Juan Martín Richter, además de un jugo verde natural para compartir durante la tarde.'
+    a: 'Este encuentro único incluye la charla y el taller junto a Alex von Foerster y Juan Martín Richter, además de un jugo verde natural para compartir durante la tarde.'
   },
   {
     q: '¿A dónde se destina lo recaudado?',
@@ -208,7 +208,7 @@ export const EventRegistrationPage: React.FC = () => {
                 >
                   <img
                     src={EVENT_DETAILS.flyerSrc}
-                    alt="Flyer oficial Nutrición Espiritual — Ciclo de Charlas y Taller"
+                    alt="Flyer oficial Nutrición Espiritual — Charla y Taller a Beneficio"
                     className="w-full h-auto object-cover block"
                   />
                   <span className="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/65 backdrop-blur-xs text-white text-[11px] font-semibold inline-flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity">
@@ -357,13 +357,13 @@ export const EventRegistrationPage: React.FC = () => {
                 <span>Acerca del encuentro</span>
               </div>
               <h2 className="font-serif-sacred font-bold text-3xl sm:text-4xl text-[#2B2118] leading-tight">
-                Una tarde de charlas, taller y nutrición integral
+                Una tarde de charla, taller y nutrición integral
               </h2>
               <div className="space-y-3 text-sm sm:text-[15px] text-stone-700 leading-relaxed">
                 <p>
-                  Te invitamos a sumarte a <strong>Nutrición Espiritual</strong>, un ciclo de charlas
-                  y taller abierto a toda la comunidad en la sede de la{' '}
-                  <strong>Sociedad Antroposófica en Buenos Aires</strong>.
+                  Te invitamos a sumarte a <strong>Nutrición Espiritual</strong>, un encuentro único
+                  de charla y taller a beneficio, abierto a toda la comunidad en la sede de la{' '}
+                  <strong>Sociedad Antroposófica en Argentina</strong>.
                 </p>
                 <p>
                   Este encuentro es organizado por los estudiantes del{' '}
@@ -377,7 +377,7 @@ export const EventRegistrationPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {[
                   {
-                    title: 'Ciclo de charlas',
+                    title: 'Charla en vivo',
                     desc: 'Con Alex von Foerster y Juan Martín Richter (AABDA).'
                   },
                   {
@@ -702,7 +702,7 @@ export const EventRegistrationPage: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-xs text-stone-500 mt-0.5">
-                          Acceso completo a charlas, taller y jugo verde.
+                          Acceso completo a la charla, el taller y el jugo verde.
                         </p>
                       </div>
                     </div>
