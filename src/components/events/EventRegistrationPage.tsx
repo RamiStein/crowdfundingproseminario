@@ -28,7 +28,6 @@ import { EventCheckoutModal } from './EventCheckoutModal';
 import { EventOrganizersModal } from './EventOrganizersModal';
 import {
   buildEventShareText,
-  downloadEventIcs,
   EVENT_DETAILS,
   formatArs
 } from './eventUtils';
@@ -329,15 +328,6 @@ export const EventRegistrationPage: React.FC = () => {
                 >
                   <Ticket className="w-4 h-4 text-[#F0D496]" />
                   <span>Anotarme ahora</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={downloadEventIcs}
-                  className="px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-50 border border-[#DECFAF] text-[#2B2118] text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4 text-[#2E5526]" />
-                  <span>Agregar al calendario</span>
                 </button>
 
                 <a

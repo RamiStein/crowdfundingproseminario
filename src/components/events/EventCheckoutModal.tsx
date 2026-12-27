@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   Cloud,
   Copy,
-  Download,
-  ExternalLink,
   Heart,
   Loader2,
   MapPin,
@@ -22,11 +20,9 @@ import { Modal } from '../common/Modal';
 import { EventPaymentMethod, EventRegistration, EventTicketTier } from '../../types';
 import {
   buildWhatsAppRegistrationUrl,
-  downloadEventIcs,
   EVENT_DETAILS,
   formatArs,
   generateTicketCode,
-  getGoogleCalendarUrl,
   PAYMENT_METHOD_LABELS,
   TIER_LABELS
 } from './eventUtils';
@@ -607,24 +603,7 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
           )}
 
           {/* Secondary Utility Actions */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-            <a
-              href={getGoogleCalendarUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-[#4A1D5E]" />
-              <span>Google Cal</span>
-            </a>
-            <button
-              type="button"
-              onClick={downloadEventIcs}
-              className="px-3 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-[#2E5526]" />
-              <span>Archivo .ics</span>
-            </button>
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <button
               type="button"
               onClick={() => window.print()}
