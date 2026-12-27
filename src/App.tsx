@@ -33,9 +33,11 @@ const MainLayout: React.FC = () => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   const isMainAudiovisualHome = viewMode === 'portal' && activeTab === 'canal_espiritual';
+  const isClosedEventView = viewMode === 'event';
 
-  // Global keyboard shortcut: Ctrl+K or Cmd+K to open Search
+  // Global keyboard shortcut: Ctrl+K or Cmd+K to open Search (disabled on closed /eventos site)
   useEffect(() => {
+    if (isClosedEventView) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -44,11 +46,11 @@ const MainLayout: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [setIsSearchModalOpen]);
+  }, [isClosedEventView, setIsSearchModalOpen]);
 
   return (
-    <div className={viewMode !== 'event' && !isMainAudiovisualHome && currentEpisode ? 'pb-20' : ''}>
-      {viewMode === 'event' ? (
+    <div className={!isClosedEventView && !isMainAudiovisualHome && currentEpisode ? 'pb-20' : ''}>
+      {isClosedEventView ? (
         <EventRegistrationPage />
       ) : viewMode === 'landing' ? (
         <CrowdfundingLanding />
@@ -99,11 +101,13 @@ const MainLayout: React.FC = () => {
         </div>
       )}
 
-      {/* Global Search Modal */}
-      <SearchModal />
-
-      {/* Persistent Spotify-Style Audio & Video Streaming Bar */}
-      <PersistentMediaPlayer />
+      {/* Global Search Modal & Media Player (omitted on closed /eventos site) */}
+      {!isClosedEventView && (
+        <>
+          <SearchModal />
+          <PersistentMediaPlayer />
+        </>
+      )}
 
       {/* Global Toast Notification */}
       {toastMessage && (

@@ -4,10 +4,12 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  Cloud,
   Copy,
   Download,
   ExternalLink,
   Heart,
+  Loader2,
   MapPin,
   MessageCircle,
   Printer,
@@ -35,7 +37,7 @@ interface EventCheckoutModalProps {
   ticketTier: EventTicketTier;
   unitAmount: number;
   quantity: number;
-  onConfirm: (reg: EventRegistration) => void;
+  onConfirm: (reg: EventRegistration) => Promise<{ synced: boolean }>;
   onCopy: (text: string, label: string) => void;
   initialConfirmedReg?: EventRegistration | null;
   onRegisterAnother?: () => void;
@@ -88,6 +90,8 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
   const isFree = totalAmount === 0;
 
   const [confirmedReg, setConfirmedReg] = useState<EventRegistration | null>(initialConfirmedReg);
+  const [cloudSynced, setCloudSynced] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -103,6 +107,8 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setConfirmedReg(initialConfirmedReg || null);
+      setCloudSynced(false);
+      setIsSubmitting(false);
       setPaymentMethod(totalAmount === 0 ? 'sin_cargo' : 'transferencia');
       setFormError(null);
     }
@@ -114,8 +120,10 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
     setTimeout(() => setCopiedField(null), 2200);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     if (!fullName.trim()) {
       setFormError('Por favor ingresa tu nombre y apellido.');
       return;
@@ -129,6 +137,7 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
       return;
     }
     setFormError(null);
+    setIsSubmitting(true);
 
     const newReg: EventRegistration = {
       id: `evt_reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -148,12 +157,21 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
       checkedIn: false
     };
 
-    onConfirm(newReg);
-    setConfirmedReg(newReg);
+    try {
+      const result = await onConfirm(newReg);
+      setCloudSynced(result.synced);
+      setConfirmedReg(newReg);
+    } catch {
+      setCloudSynced(false);
+      setConfirmedReg(newReg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleStartAnother = () => {
     setConfirmedReg(null);
+    setCloudSynced(false);
     setFullName('');
     setEmail('');
     setPhone('');
@@ -379,19 +397,36 @@ export const EventCheckoutModal: React.FC<EventCheckoutModalProps> = ({
           <div className="pt-2 space-y-2">
             <button
               type="submit"
-              className="w-full py-3.5 bg-[#4A1D5E] hover:bg-[#3B154C] text-white rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              disabled={isSubmitting}
+              className="w-full py-3.5 bg-[#4A1D5E] hover:bg-[#3B154C] disabled:opacity-65 text-white rounded-xl text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-wait"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#E6C27A]" />
-              <span>Confirmar inscripción</span>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#F0D496]" />
+                  <span>Guardando inscripción...</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-[#E6C27A]" />
+                  <span>Confirmar inscripción</span>
+                </>
+              )}
             </button>
             <p className="text-[11px] text-stone-500 text-center leading-relaxed">
-              Al confirmar recibirás tu pase digital en pantalla y podrás enviarlo por WhatsApp a
-              organización ({EVENT_DETAILS.contact.name}: {EVENT_DETAILS.contact.displayPhone}).
+              Tu inscripción se registra en la planilla oficial del encuentro y además recibirás tu
+              pase digital para presentar en puerta.
             </p>
           </div>
         </form>
       ) : (
         <div className="space-y-5">
+          {cloudSynced && (
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 flex items-center gap-2 text-xs font-bold text-[#2E5526]">
+              <Cloud className="w-4 h-4 shrink-0" />
+              <span>Guardado en el registro oficial del encuentro</span>
+            </div>
+          )}
+
           {/* Digital Ticket Stub */}
           <div className="rounded-3xl overflow-hidden border border-[#DCCBB0] bg-[#FAF5EA] shadow-md print:shadow-none">
             <div className="bg-gradient-to-r from-[#4A1D5E] via-[#5A2570] to-[#2E5526] text-white px-5 py-4 flex items-center justify-between gap-3">

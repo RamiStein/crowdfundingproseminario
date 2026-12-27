@@ -1,14 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   Calendar,
   Check,
   ChevronDown,
-  ClipboardList,
   Clock,
   Copy,
   Download,
   ExternalLink,
+  FileSpreadsheet,
   Heart,
   Leaf,
   MapPin,
@@ -61,12 +60,9 @@ const FAQ_ITEMS = [
 
 export const EventRegistrationPage: React.FC = () => {
   const {
-    setViewMode,
     showToast,
     eventRegistrations,
-    addEventRegistration,
-    toggleEventCheckIn,
-    deleteEventRegistration
+    addEventRegistration
   } = useApp();
 
   // Ticket selector state
@@ -95,15 +91,30 @@ export const EventRegistrationPage: React.FC = () => {
 
   const totalAmount = unitAmount * quantity;
 
-  const totalAttendeesCount = useMemo(
-    () => eventRegistrations.reduce((sum, r) => sum + r.quantity, 0),
-    [eventRegistrations]
-  );
-
   const registrationUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/eventos`
       : 'https://proseminario.online/eventos';
+
+  const handleConfirmRegistration = async (reg: EventRegistration): Promise<{ synced: boolean }> => {
+    let synced = false;
+    try {
+      const res = await fetch('/api/registrations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(reg)
+      });
+      if (res.ok) {
+        synced = true;
+      } else {
+        console.error('POST /api/registrations returned status:', res.status);
+      }
+    } catch (err) {
+      console.error('Failed syncing registration to cloud:', err);
+    }
+    addEventRegistration(reg);
+    return { synced };
+  };
 
   const shareText = useMemo(() => buildEventShareText(registrationUrl), [registrationUrl]);
 
@@ -137,42 +148,26 @@ export const EventRegistrationPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF5EA] text-[#2B2118] font-sans selection:bg-[#4A1D5E]/20 selection:text-[#4A1D5E] pb-20 lg:pb-0">
-      {/* 1. STICKY NAVBAR */}
+      {/* 1. STICKY NAVBAR (Closed standalone event site — no links to main portal) */}
       <header className="sticky top-0 z-40 bg-[#FAF5EA]/92 backdrop-blur-md border-b border-[#E5D7C0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setViewMode('portal')}
-              className="px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-[#DECFAF] text-xs font-semibold text-stone-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-              title="Volver a Aquí y Ahora"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Aquí y Ahora</span>
-            </button>
-
-            <div className="min-w-0 hidden md:block">
-              <div className="flex items-center gap-2">
-                <span className="font-serif-sacred font-bold text-lg text-[#4A1D5E] leading-none truncate">
-                  {EVENT_DETAILS.title}
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2E5526]/10 text-[#2E5526]">
-                  9 Ene
-                </span>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-2.5 min-w-0 cursor-pointer text-left"
+          >
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4A1D5E] to-[#2E5526] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <Sprout className="w-4 h-4 text-[#F0D496]" />
+            </span>
+            <span className="font-serif-sacred font-bold text-lg sm:text-xl text-[#4A1D5E] leading-none truncate">
+              {EVENT_DETAILS.title}
+            </span>
+            <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2E5526]/10 text-[#2E5526] shrink-0">
+              9 Ene
+            </span>
+          </button>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setViewMode('landing')}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-900 hover:bg-amber-100/70 transition-colors cursor-pointer"
-            >
-              <Heart className="w-3.5 h-3.5 text-amber-700" />
-              <span>Campaña Inmersión</span>
-            </button>
-
             <button
               type="button"
               onClick={() => setIsShareModalOpen(true)}
@@ -180,21 +175,6 @@ export const EventRegistrationPage: React.FC = () => {
             >
               <Share2 className="w-3.5 h-3.5 text-[#2E5526]" />
               <span className="hidden sm:inline">Compartir</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsOrganizersOpen(true)}
-              className="px-3 py-1.5 rounded-xl border border-[#DECFAF] bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Panel de acreditación y exportación"
-            >
-              <ClipboardList className="w-3.5 h-3.5 text-[#4A1D5E]" />
-              <span className="hidden sm:inline">Organizadores</span>
-              {totalAttendeesCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-[#4A1D5E] text-white text-[10px] font-bold">
-                  {totalAttendeesCount}
-                </span>
-              )}
             </button>
 
             <button
@@ -984,33 +964,28 @@ export const EventRegistrationPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. FOOTER */}
+      {/* 5. FOOTER (Closed site — no navigation back to main portal) */}
       <footer className="bg-[#182E14] text-[#C5D8C1] py-6 px-4 border-t border-white/10">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <span>
             © 2026–2027 Proseminario Latinoamericano — <strong>Nutrición Espiritual</strong>
           </span>
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setViewMode('portal')}
-              className="hover:text-white transition-colors cursor-pointer"
+            <a
+              href={EVENT_DETAILS.flyerDownloadHref}
+              download="flyer-nutricion-espiritual-9-enero.jpg"
+              className="hover:text-white transition-colors inline-flex items-center gap-1"
             >
-              Aquí y Ahora (Videos & Podcasts)
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('landing')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Campaña Inmersión
-            </button>
+              <Download className="w-3.5 h-3.5" />
+              <span>Descargar Flyer</span>
+            </a>
             <button
               type="button"
               onClick={() => setIsOrganizersOpen(true)}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1.5 text-[#E6C27A]"
             >
-              Panel Organizadores
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <span>Acceso Organizadores / Excel</span>
             </button>
           </div>
         </div>
@@ -1046,20 +1021,18 @@ export const EventRegistrationPage: React.FC = () => {
         ticketTier={ticketTier}
         unitAmount={unitAmount}
         quantity={quantity}
-        onConfirm={addEventRegistration}
+        onConfirm={handleConfirmRegistration}
         onCopy={handleCopy}
         initialConfirmedReg={viewPassReg}
         onRegisterAnother={() => setViewPassReg(null)}
       />
 
-      {/* ORGANIZERS & CHECK-IN MODAL */}
+      {/* ORGANIZERS & EXCEL MODAL */}
       <EventOrganizersModal
         isOpen={isOrganizersOpen}
         onClose={() => setIsOrganizersOpen(false)}
-        registrations={eventRegistrations}
-        onToggleCheckIn={toggleEventCheckIn}
-        onDelete={deleteEventRegistration}
         onCopy={handleCopy}
+        onNotify={showToast}
       />
 
       {/* FLYER LIGHTBOX MODAL */}
