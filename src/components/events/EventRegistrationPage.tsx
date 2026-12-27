@@ -630,6 +630,36 @@ export const EventRegistrationPage: React.FC = () => {
                 })}
               </div>
             </section>
+
+            {/* Dudas y consultas (Merlín Molins) */}
+            <section className="rounded-3xl bg-white border border-[#E6DAC3] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#2E5526]">
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>¿Tenés dudas o consultas?</span>
+                </span>
+                <h2 className="font-serif-sacred font-bold text-2xl sm:text-3xl text-[#2B2118]">
+                  Escribile a {EVENT_DETAILS.contact.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  Si tenés preguntas sobre el encuentro, el aporte o tu inscripción, podés
+                  comunicarte directamente por WhatsApp al{' '}
+                  <strong className="text-[#2B2118]">{EVENT_DETAILS.contact.displayPhone}</strong>.
+                </p>
+              </div>
+
+              <a
+                href={`https://wa.me/${EVENT_DETAILS.contact.rawPhone}?text=${encodeURIComponent(
+                  'Hola Merlín, tengo una consulta sobre el encuentro Nutrición Espiritual (Sábado 9 de enero).'
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white text-sm font-bold shadow-sm transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+              >
+                <MessageCircle className="w-4 h-4 fill-white" />
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </section>
           </div>
 
           {/* RIGHT COLUMN: STICKY EVENTBRITE TICKET SELECTOR */}

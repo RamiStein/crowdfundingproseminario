@@ -33,7 +33,7 @@ export const EVENT_DETAILS = {
   dateShort: 'Sábado 9 de enero',
   dateFull: 'Sábado 9 de enero de 2027',
   timeLabel: '13:20 a 18:00 hs',
-  venueName: 'Sociedad Antroposófica en Buenos Aires',
+  venueName: 'Sociedad Antroposófica en Argentina',
   venueAddress: 'Crisólogo Larralde 2224, Núñez, Ciudad Autónoma de Buenos Aires',
   venueCity: 'Buenos Aires, Argentina',
   modalityLabel: 'Jornada abierta • Con inscripción previa',
@@ -54,9 +54,9 @@ export const EVENT_DETAILS = {
     banco: 'Brubank'
   },
   contact: {
-    name: 'Gabriela',
-    displayPhone: '223 526 3962',
-    rawPhone: '5492235263962'
+    name: 'Merlín Molins',
+    displayPhone: '+54 9 351 791 1262',
+    rawPhone: '5493517911262'
   },
   speakers: [
     {
@@ -179,7 +179,7 @@ export function downloadEventIcs(): void {
 
 export function buildWhatsAppRegistrationUrl(reg: EventRegistration): string {
   const lines = [
-    `Hola Gabriela, confirmo mi inscripción al encuentro *Nutrición Espiritual* (Sábado 9 de enero, 13:20 a 18:00 hs):`,
+    `Hola Merlín, confirmo mi inscripción al encuentro *Nutrición Espiritual* (Sábado 9 de enero, 13:20 a 18:00 hs):`,
     '',
     `• *Código de pase:* ${reg.code}`,
     `• *Nombre:* ${reg.fullName}`,
@@ -210,7 +210,8 @@ _Ciclo de Charlas y Taller_
 Evento organizado por estudiantes del Proseminario, a beneficio de su viaje de inmersión.
 
 🗓 Sábado 9 de enero | ⏰ 13:20 a 18:00 hs
-📍 Sede: Sociedad Antroposófica en Buenos Aires (jornada abierta)
+📍 Sede: Sociedad Antroposófica en Argentina (Crisólogo Larralde 2224 - CABA)
+📲 Consultas: Merlín Molins — +54 9 351 791 1262
 
 *Expositores:*
 • Alex von Foerster (Cocinero, docente y permacultor)
